@@ -1,43 +1,40 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier un avis</title>
-</head>
-<body>
-<h1>Modifier votre avis</h1>
+@extends('layout.app')
 
-<p>Article : {{ $avis->article->titre }}</p>
-<p>Auteur : {{ $avis->user->name }}</p>
+@section('contenu')
+    <h1>Modifier votre avis sur : {{ $article->titre }}</h1>
 
-@if ($errors->any())
-    <div>
-        <h2>Erreurs :</h2>
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+    @if ($errors->any())
+        <div>
+            <h2>Erreurs :</h2>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-<form method="POST" action="{{ route('avis.update', $avis) }}">
-    @csrf
-    @method('PUT')
+    <form action="{{ route('articles.avis.update', [$article, $avis]) }}" method="POST">
+        @csrf
+        @method('PATCH')
+
+        <p>
+            <label for="contenu">Votre avis</label><br>
+            <textarea id="contenu" name="contenu" rows="4">{{ old('contenu', $avis->contenu) }}</textarea>
+        </p>
+
+        <button type="submit">Mettre à jour</button>
+    </form>
+
+    <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="margin-top: 1rem;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" onclick="return confirm('Supprimer cet avis ?')">
+            Supprimer cet avis
+        </button>
+    </form>
 
     <p>
-        <label for="contenu">Contenu de l’avis</label><br>
-        <textarea id="contenu" name="contenu" rows="4">{{ old('contenu', $avis->contenu) }}</textarea>
+        <a href="{{ route('articles.show', $article) }}">← Retour à l’article</a>
     </p>
-
-    <button type="submit">Enregistrer les modifications</button>
-</form>
-
-<form method="POST" action="{{ route('avis.destroy', $avis) }}" style="margin-top:1rem;">
-    @csrf
-    @method('DELETE')
-    <button type="submit">Supprimer cet avis</button>
-</form>
-
-</body>
-</html>
+@endsection

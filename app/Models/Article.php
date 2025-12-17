@@ -30,7 +30,7 @@ class Article extends Model
     }
 
     public function avis(): HasMany {
-        return $this->hasMany(Avis::class);
+        return $this->hasMany(Avis::class)->latest();
     }
 
     public function likes(): BelongsToMany {
