@@ -48,6 +48,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
         ->name('articles.avis.store');
 
+    Route::post('/articles/{article}/react', [ArticleController::class, 'react'])
+        ->middleware('auth')
+        ->name('articles.react');
+
     Route::get('/articles-create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 

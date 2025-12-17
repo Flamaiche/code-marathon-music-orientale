@@ -93,8 +93,8 @@ class ArticleController extends Controller
             'rythme',
             'accessibilite',
             'conclusion',
-//            'commentaires',
-//            'likes',
+            'avis',
+            'likes',
         ]);
 
         if (!$article->en_ligne && auth()->id() !== $article->user_id) {
@@ -103,8 +103,24 @@ class ArticleController extends Controller
 
         $article->increment('nb_vues');
 
-        return view('articles.show', compact('article'));
+        $currentReaction = null;
+
+        if (auth()->check()) {
+            $currentReaction = $article->likes
+                ->firstWhere('id', auth()->id())?->pivot->nature;
+        }
+
+        $likesCount = $article->likes()
+            ->wherePivot('nature', 1)
+            ->count(); // [web:307][web:308]
+
+        $dislikesCount = $article->likes()
+            ->wherePivot('nature', -1)
+            ->count();
+
+        return view('articles.show', compact('article', 'currentReaction', 'likesCount', 'dislikesCount'));
     }
+
 
     /**
      * Show the form for editing the specified resource.
@@ -176,4 +192,41 @@ class ArticleController extends Controller
 
         return back()->with('sucess', 'Article activé');
     }
+
+    public function react(Request $request, Article $article)
+    {
+        $this->authorize('view', $article);
+
+        $data = $request->validate([
+            'nature' => ['required', 'in:1,-1'],
+        ]);
+
+        $user = $request->user();
+        $newNature = (int) $data['nature'];
+
+        $existing = $user->likes()
+            ->where('article_id', $article->id)
+            ->first();
+
+        if ($existing) {
+            $currentNature = (int) $existing->pivot->nature;
+
+            if ($currentNature === $newNature) {
+                $user->likes()->detach($article->id);
+            } else {
+                // On change de like -> on met à jour nature (de 1 à -1 ou inversement)
+                $user->likes()->updateExistingPivot($article->id, [
+                    'nature' => $newNature,
+                ]);
+            }
+        } else {
+            $user->likes()->attach($article->id, [
+                'nature' => $newNature,
+            ]);
+        }
+
+        return back();
+    }
+
+
 }
