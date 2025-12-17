@@ -4,7 +4,8 @@ html {
 }
 body {
     /* Margin bottom by footer height */
-    margin-bottom: 30px;
+    background-color: #f4f2e5;
+
 }
 
 main {
@@ -18,12 +19,29 @@ footer {
     position: absolute;
     bottom: 0;
     width: 100%;
+    padding : 25px;
+    display : flex;
 
     /* Set the fixed height of the footer here */
     height: 30px;
-    background-color: #f5f5f5;
+    background-color: #822402;
+    justify-content: center ;
+    align-items: center;
+    color : white;
+}
+footer a {
+    color : white;
+    text-decoration: none;
+    margin : 0 30px 0 30px;
 }
 
+footer a:hover {
+    text-decoration: underline;
+}
+
+#infos{
+    margin-left: 50%;
+}
 .app-info {
     font-weight: bold;
     font-size: 1.5em;
