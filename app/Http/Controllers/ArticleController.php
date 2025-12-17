@@ -10,9 +10,28 @@ class ArticleController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $query = Article::query()
+            // todo : uncomment in the next ticket
+//            ->where('en_ligne', true)
+            ->with(['auteur', 'rythme', 'accessibilite', 'conclusion']);
+
+        if ($request->filled('rythme')) {
+            $query->where('rythme_id', $request->input('rythme'));
+        }
+
+        if ($request->filled('accessibilite')) {
+            $query->where('accessibilite_id', $request->input('accessibilite'));
+        }
+
+        if ($request->filled('conclusion')) {
+            $query->where('conclusion_id', $request->input('conclusion'));
+        }
+
+        $articles = $query->get();
+
+        return view('articles.index', compact('articles'));
     }
 
     /**
