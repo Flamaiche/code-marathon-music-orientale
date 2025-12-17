@@ -15,7 +15,7 @@ class ArticleController extends Controller
         $query = Article::query()
             // todo : uncomment in the next ticket
 //            ->where('en_ligne', true)
-            ->with(['auteur', 'rythme', 'accessibilite', 'conclusion']);
+            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
 
         if ($request->filled('rythme')) {
             $query->where('rythme_id', $request->input('rythme'));
@@ -56,7 +56,7 @@ class ArticleController extends Controller
     public function show(Article $article)
     {
         $article = Article::with([
-            'auteur',
+            'editeur',
             'rythme',
             'accessibilite',
             'conclusion',
@@ -64,8 +64,8 @@ class ArticleController extends Controller
 //            'likes',
         ])
             // todo : uncomment in the next ticket
-//            ->where('en_ligne', true)
-            ->findOrFail($article);
+//            ->where('en_ligne', true);
+        ;
 
         $article->increment('nb_vues');
 
