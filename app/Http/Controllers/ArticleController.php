@@ -47,7 +47,35 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'titre'          => 'required|string|max:255',
+            'resume'         => 'required|string',
+            'texte'          => 'required|string',
+            'image'          => 'required|string',      // ou 'image' si upload
+            'media'          => 'nullable|string',
+            'en_ligne'       => 'required|boolean',
+            'rythme_id'      => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id'  => 'required|exists:conclusions,id',
+        ]);
+
+        $article = Article::create([
+            'titre'           => $validated['titre'],
+            'resume'          => $validated['resume'],
+            'texte'           => $validated['texte'],
+            'image'           => $validated['image'],
+            'media'           => $validated['media'] ?? null,
+            'en_ligne'        => $validated['en_ligne'],
+            'nb_vues'         => 0,
+            'user_id'         => auth()->id(), // auteur = utilisateur connecté
+            'rythme_id'       => $validated['rythme_id'],
+            'accessibilite_id'=> $validated['accessibilite_id'],
+            'conclusion_id'   => $validated['conclusion_id'],
+        ]);
+
+        return redirect()
+            ->route('articles.show', $article)
+            ->with('success', 'Article créé avec succès.');
     }
 
     /**
