@@ -22,9 +22,9 @@ Route::get('/test-vite', function () {
     return view('test-vite');
 })->name("test-vite");
 
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
+//Route::get('/home', function () {
+//    return view('home');
+//})->name("home");
 
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
@@ -38,9 +38,9 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('art
 ## ==============================
 Route::middleware('auth')->group(function () {
 
-    Route::get('/me', [UserController::class, 'me'])
+    Route::get('/home', [UserController::class, 'me'])
         ->middleware('auth')
-        ->name('users.me');
+        ->name('home');
     Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
         ->middleware('auth')
         ->name('users.follow');
