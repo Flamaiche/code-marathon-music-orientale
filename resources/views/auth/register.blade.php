@@ -11,7 +11,7 @@
             <input class="send-input" type="password" name="password_confirmation" required placeholder="Password" /><br />
             <input class="send-form" type="submit" /><br />
         </form>
-        Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a>
+        <div class="flex2">Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a></div>
     </div>
 </div>
 @endsection

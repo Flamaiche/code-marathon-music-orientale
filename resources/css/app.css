@@ -265,6 +265,19 @@ input {
     font-size: 0.7rem;
 }
 
+.flex2 {
+    display: flex;
+    margin: 0 1rem 0;
+}
+
+.flex2 a {
+    display: block;
+    margin: 0.2rem 0 0 0.3rem;
+    text-decoration: underline;
+    color: #822402;
+    font-size: 0.7rem;
+}
+
 .send-input {
     background-color: #f4f2e5;
     color: #daa520;
