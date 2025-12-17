@@ -1,5 +1,19 @@
 @extends("layout.app")
 
 @section('contenu')
-    <p>article.index</p>
+
+     <div class="articles">
+        
+        
+        @foreach($articles as $a)
+        <div>
+        <h2>{{$a->titre}}</h2>
+        <img src="{{$a->image}}" alt="">
+        <p>{{$a->resume}}</p>
+        <span>{{$a->editeur->name}}</span>
+        <a href="{{route('articles.show', ['article' => $a->id])}}">Lire la suite</a>
+        </div>
+        
+        @endforeach
+     </div>
 @endsection
