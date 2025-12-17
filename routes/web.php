@@ -1,8 +1,12 @@
 <?php
 
-use App\Models\User;
+use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Route;
 
+
+## ==============================
+## ROUTE VISITOR
+## ==============================
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,3 +25,5 @@ Route::get('/home', function () {
 })->name("home");
 
 
+
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
