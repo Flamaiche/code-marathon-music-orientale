@@ -36,15 +36,28 @@
         <p>
             <strong>Image actuelle :</strong> {{ $article->image }}</p>
         <p>
-            <label for="image">Nouvelle image (upload)</label><br>
-            <input type="text" id="image" name="image" accept="image/*">
+            <label for="image">Image (chemin ou URL)</label><br>
+            <input type="text" id="image" name="image" value="{{ old('image', $article->image) }}">
         </p>
 
         <p>
-            <strong>Media actuel :</strong> {{ $article->media ?? 'aucun' }}</p>
+            <strong>Media actuel :</strong>
+            @if($article->media)
+                {{ $article->media }}
+                <br>
+                <audio controls>
+                    <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                    Votre navigateur ne supporte pas la balise audio.
+                </audio>
+            @else
+                aucun
+            @endif
+        </p>
+
         <p>
-            <label for="media">Nouveau media (optionnel)</label><br>
-            <input type="file" id="media" name="media" accept="audio/*,video/*">
+            <label for="media">Nouveau média audio (optionnel)</label><br>
+            <input type="file" id="media" name="media" accept="audio/*">
+            {{-- Pas de old() pour un file input, normal. [web:51] --}}
         </p>
 
         <p>

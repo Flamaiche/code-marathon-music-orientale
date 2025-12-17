@@ -14,7 +14,8 @@
         </div>
     @endif
 
-    <form action="{{ route('articles.store') }}" method="POST">
+    {{-- Important : enctype pour l'upload de fichiers --}} {{-- [web:39][web:45] --}}
+    <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <p>
@@ -37,9 +38,11 @@
             <input type="text" id="image" name="image" value="{{ old('image') }}">
         </p>
 
+        {{-- Champ fichier audio pour "media" --}}
         <p>
-            <label for="media">Media (optionnel, chemin ou URL)</label><br>
-            <input type="text" id="media" name="media" value="{{ old('media') }}">
+            <label for="media">Audio (optionnel, mp3 / wav / ogg)</label><br>
+            <input type="file" id="media" name="media" accept="audio/*">
+            {{-- Pas de old() possible sur un input type="file", comportement normal des navigateurs. [web:51] --}}
         </p>
 
         <p>
