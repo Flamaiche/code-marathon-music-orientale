@@ -24,7 +24,7 @@
             <p><strong>Résumé :</strong> {{ $article->resume }}</p>
 
 
-            <a href="{{ route('articles.show', $article) }}">Lire l’article</a>
+            <a href="{{ route('articles.show', $article) }}">Lire l’article <i class='bx bx-right-arrow-alt'></i></a>
 
         </article>
 
