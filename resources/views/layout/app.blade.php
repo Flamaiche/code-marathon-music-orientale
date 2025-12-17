@@ -9,26 +9,27 @@
 </head>
 <body>
 <header>
-    <div class="header-container">
-    <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
-    <nav class="container">
-        <a href="{{ route('accueil') }}">Accueil</a>
-        <a href="{{ route('articles.index') }}">Articles</a>
-        @auth
-            <a href="{{ route('users.me') }}">
-                {{ Auth::user()->name }}
-            </a>
-            <a href="{{ route('logout') }}"
-            onclick="document.getElementById('logout').submit(); return false;">Logout</a>
-            <form id="logout" action="{{ route('logout') }}" method="post">
-                @csrf
-            </form>
-        @else
-            <a href="{{ route('login') }}">Login</a>
-            <a href="{{ route('register') }}">Register</a>
-        @endauth
-    </nav>
-    </div>
+        <div class="logo-container">
+            <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
+        </div>
+        <nav class="container">
+            <a href="{{ route('accueil') }}">Accueil</a>
+            <a href="{{ route('articles.index') }}">Articles</a>
+            @auth
+                <a href="{{ route('users.me') }}">
+                    {{ Auth::user()->name }}
+                </a>
+                <a href="{{ route('logout') }}"
+                onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+                <form id="logout" action="{{ route('logout') }}" method="post">
+                    @csrf
+                </form>
+            @else
+                <a href="{{ route('login') }}">Login</a>
+                <a href="{{ route('register') }}">Register</a>
+            @endauth
+        </nav>
+        </div>
 </header>
 
 
@@ -37,12 +38,14 @@
 </main>
 
 <footer>
-<p>Logo</p>
-<div id="infos">
-<a href="">Mention Légale</a>
-<a href="">Rédacteurs</a>
-<a href="{{route('contact')}}">Contact</a>
-</div>
+    <div class="logo-container">
+        <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
+    </div>
+    <div id="infos">
+        <a href="">Mention Légale</a>
+        <a href="">Rédacteurs</a>
+        <a href="{{route('contact')}}">Contact</a>
+    </div>
 </footer>
 </body>
 </html>
