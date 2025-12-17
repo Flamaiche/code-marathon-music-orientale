@@ -22,10 +22,6 @@ Route::get('/test-vite', function () {
     return view('test-vite');
 })->name("test-vite");
 
-//Route::get('/home', function () {
-//    return view('home');
-//})->name("home");
-
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
 
