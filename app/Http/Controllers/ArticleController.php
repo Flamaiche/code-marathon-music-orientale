@@ -15,7 +15,6 @@ class ArticleController extends Controller
         $this->authorize('viewAny', Article::class);
 
         $query = Article::query()
-            ->where('en_ligne', true)
             ->with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
 
         if ($request->filled('rythme')) {
