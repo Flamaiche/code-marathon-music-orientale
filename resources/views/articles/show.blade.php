@@ -13,11 +13,9 @@
             <p>
                 lu par {{ $article->nb_vues }} personnes
                 <br>
-                {{ $article->rythme->texte }}
+                rythme : {{ $article->rythme->texte }}
                 <br>
-                {{ $article->accessibilite->texte }}
-                <br>
-                {{ $article->conclusion->texte }}
+                accessibilité : {{ $article->accessibilite->texte }}
             </p>
         </div>
 
@@ -39,42 +37,42 @@
             <div class="conclusion">
                 <p>
                     <br>
-                    {{ $article->conclusion->texte }}
+                    conclusion : {{ $article->conclusion->texte }}
                 </p>
             </div>
+            @auth
+                <p>
+                    Mon avis sur cet article :
+                    @if($currentReaction === 1)
+                        Tu aimes cet article.
+                    @elseif($currentReaction === -1)
+                        Tu n’aimes pas cet article.
+                    @else
+                        Tu n’as pas encore donné ton avis.
+                    @endif
+                </p>
+
+                <p>{{ $likesCount }} like(s)</p>
+                <p>{{ $dislikesCount }} dislike(s)</p>
+
+                <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    <input type="hidden" name="nature" value="1">
+                    <button type="submit">
+                        👍 J’aime
+                    </button>
+                </form>
+
+                <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    <input type="hidden" name="nature" value="-1">
+                    <button type="submit">
+                        👎 Je n’aime pas
+                    </button>
+                </form>
+            @endauth
         </div>
 
-        @auth
-            <p>
-                Mon avis sur cet article :
-                @if($currentReaction === 1)
-                    Tu aimes cet article.
-                @elseif($currentReaction === -1)
-                    Tu n’aimes pas cet article.
-                @else
-                    Tu n’as pas encore donné ton avis.
-                @endif
-            </p>
-
-            <p>{{ $likesCount }} like(s)</p>
-            <p>{{ $dislikesCount }} dislike(s)</p>
-
-            <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
-                @csrf
-                <input type="hidden" name="nature" value="1">
-                <button type="submit">
-                    👍 J’aime
-                </button>
-            </form>
-
-            <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
-                @csrf
-                <input type="hidden" name="nature" value="-1">
-                <button type="submit">
-                    👎 Je n’aime pas
-                </button>
-            </form>
-        @endauth
 
     </div>
 
@@ -93,5 +91,62 @@
             @endif
         @endcan
     @endcan
+
+    {{-- Liste des avis --}}
+    <div class="avis">
+        <h2>Avis des lecteurs</h2>
+
+        {{-- Formulaire pour ajouter un avis --}}
+        @auth
+            <div class="avis_form">
+                <h3>Ajouter votre avis</h3>
+
+                @if ($errors->any())
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                <form action="{{ route('articles.avis.store', $article) }}" method="POST">
+                    @csrf
+                    <textarea
+                            name="contenu"
+                            rows="3"
+                            placeholder="Votre avis..."
+                    >{{ old('contenu') }}</textarea>
+
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
+        @endauth
+
+        @forelse($article->avis as $avis)
+            <div class="avis_item">
+                <p>
+                    <strong>{{ $avis->user->name ?? 'Utilisateur supprimé' }}</strong>
+                    <span> – {{ $avis->created_at->format('d/m/Y H:i') }}</span>
+                </p>
+                <p>{{ $avis->contenu }}</p>
+
+                @can('update', $avis)
+                    <a href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
+                @endcan
+
+                @can('delete', $avis)
+                    <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="display:inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Supprimer cet avis ?')">
+                            Supprimer
+                        </button>
+                    </form>
+                @endcan
+            </div>
+        @empty
+            <p>Aucun avis pour le moment.</p>
+        @endforelse
+    </div>
 
 @endsection

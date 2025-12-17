@@ -133,7 +133,7 @@ class ArticleController extends Controller
             'rythme',
             'accessibilite',
             'conclusion',
-            'avis',
+            'avis.user',
             'likes',
         ]);
 
