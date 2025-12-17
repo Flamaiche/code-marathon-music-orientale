@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AvisController;
 use App\Http\Controllers\UserController;
 use App\Models\User;
 use App\Http\Controllers\ArticleController;
@@ -10,9 +12,7 @@ use Illuminate\Support\Facades\Route;
 ## ROUTE VISITOR
 ## ==============================
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [HomeController::class, 'index'])->name("accueil");
 
 Route::get('/contact', function () {
     return view('contact');
@@ -44,6 +44,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
         ->middleware('auth')
         ->name('users.follow');
+
+    Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
+        ->name('articles.avis.store');
 
     Route::get('/articles-create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
