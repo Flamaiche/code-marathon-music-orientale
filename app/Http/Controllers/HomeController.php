@@ -1,1 +1,21 @@
 <?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Article;
+use Illuminate\Http\Request;
+
+class HomeController extends Controller
+{
+    public function index()
+    {
+        $articles = Article::query()
+            ->where('en_ligne', true)
+            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get();
+
+        return view('welcome', compact('articles'));
+    }
+}
