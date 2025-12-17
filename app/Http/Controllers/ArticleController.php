@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -64,29 +65,35 @@ class ArticleController extends Controller
         $this->authorize('create', Article::class);
 
         $validated = $request->validate([
-            'titre'          => 'required|string|max:255',
-            'resume'         => 'required|string',
-            'texte'          => 'required|string',
-            'image'          => 'required|string',      // ou 'image' si upload
-            'media'          => 'nullable|string',
-            'en_ligne'       => 'nullable|boolean',
-            'rythme_id'      => 'required|exists:rythmes,id',
-            'accessibilite_id' => 'required|exists:accessibilites,id',
-            'conclusion_id'  => 'required|exists:conclusions,id',
+            'titre'              => 'required|string|max:255',
+            'resume'             => 'required|string',
+            'texte'              => 'required|string',
+            'image'              => 'required|string', // ou 'image' si upload d'image
+            'media'              => 'nullable|file|max:54000', // 20 Mo max [web:21][web:22][web:23]
+            'en_ligne'           => 'nullable|boolean',
+            'rythme_id'          => 'required|exists:rythmes,id',
+            'accessibilite_id'   => 'required|exists:accessibilites,id',
+            'conclusion_id'      => 'required|exists:conclusions,id',
         ]);
 
+        $audioPath = null;
+
+        if ($request->hasFile('media')) {
+            $audioPath = $request->file('media')->store('audios', 'public');
+        }
+
         $article = Article::create([
-            'titre'           => $validated['titre'],
-            'resume'          => $validated['resume'],
-            'texte'           => $validated['texte'],
-            'image'           => $validated['image'],
-            'media'           => $validated['media'] ?? null,
-            'en_ligne'        => $request->boolean('en_ligne'),
-            'nb_vues'         => 0,
-            'user_id'         => auth()->id(), // auteur = utilisateur connecté
-            'rythme_id'       => $validated['rythme_id'],
-            'accessibilite_id'=> $validated['accessibilite_id'],
-            'conclusion_id'   => $validated['conclusion_id'],
+            'titre'             => $validated['titre'],
+            'resume'            => $validated['resume'],
+            'texte'             => $validated['texte'],
+            'image'             => $validated['image'],
+            'media'             => $audioPath, // chemin du fichier audio ou null
+            'en_ligne'          => $request->boolean('en_ligne'),
+            'nb_vues'           => 0,
+            'user_id'           => auth()->id(),
+            'rythme_id'         => $validated['rythme_id'],
+            'accessibilite_id'  => $validated['accessibilite_id'],
+            'conclusion_id'     => $validated['conclusion_id'],
         ]);
 
         return redirect()
@@ -104,8 +111,6 @@ class ArticleController extends Controller
             'rythme',
             'accessibilite',
             'conclusion',
-//            'commentaires',
-//            'likes',
         ]);
 
         if (!$article->en_ligne && auth()->id() !== $article->user_id) {
@@ -135,23 +140,34 @@ class ArticleController extends Controller
         $this->authorize('update', $article);
 
         $validated = $request->validate([
-            'titre'             => 'required|string|max:255',
-            'resume'            => 'required|string',
-            'texte'             => 'required|string',
-            'image'             => 'required|string',
-            'media'             => 'nullable|string',
-            'en_ligne'          => 'nullable|boolean',
-            'rythme_id'         => 'required|exists:rythmes,id',
-            'accessibilite_id'  => 'required|exists:accessibilites,id',
-            'conclusion_id'     => 'required|exists:conclusions,id',
+            'titre'              => 'required|string|max:255',
+            'resume'             => 'required|string',
+            'texte'              => 'required|string',
+            'image'              => 'required|string',
+            'media'              => 'nullable|file|max:54000', // audio optionnel [web:21][web:22]
+            'en_ligne'           => 'nullable|boolean',
+            'rythme_id'          => 'required|exists:rythmes,id',
+            'accessibilite_id'   => 'required|exists:accessibilites,id',
+            'conclusion_id'      => 'required|exists:conclusions,id',
         ]);
+
+        $audioPath = $article->media;
+
+        if ($request->hasFile('media')) {
+            // Supprimer l'ancien fichier si besoin
+            if ($article->media) {
+                Storage::disk('public')->delete($article->media);
+            }
+
+            $audioPath = $request->file('media')->store('audios', 'public');
+        }
 
         $article->update([
             'titre'             => $validated['titre'],
             'resume'            => $validated['resume'],
             'texte'             => $validated['texte'],
             'image'             => $validated['image'],
-            'media'             => $validated['media'] ?? $article->media,
+            'media'             => $audioPath,
             'en_ligne'          => $request->boolean('en_ligne'),
             'rythme_id'         => $validated['rythme_id'],
             'accessibilite_id'  => $validated['accessibilite_id'],
@@ -170,6 +186,11 @@ class ArticleController extends Controller
     {
         $this->authorize('delete', $article);
 
+        // Supprimer le fichier audio lié si présent
+        if ($article->media) {
+            Storage::disk('public')->delete($article->media);
+        }
+
         $article->delete();
 
         return redirect()
@@ -182,7 +203,7 @@ class ArticleController extends Controller
         $this->authorize('publish', $article);
 
         $article->update([
-            'en_ligne'  => true
+            'en_ligne'  => true,
         ]);
 
         return back()->with('sucess', 'Article activé');
