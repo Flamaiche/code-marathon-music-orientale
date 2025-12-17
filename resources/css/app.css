@@ -16,7 +16,7 @@ h1, h2{
 body {
     /* Margin bottom by footer height */
     background-color: #f4f2e5;
-
+    font-family: 'Montserrat', sans-serif;
 }
 
 main {
