@@ -62,7 +62,7 @@ class ArticleController extends Controller
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
 
-        return view('articles.index', compact('articles'));
+        return view('articles.index', compact('articles', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
     /**
@@ -76,7 +76,7 @@ class ArticleController extends Controller
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
 
-        return view('articles.create');
+        return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
     }
 
     /**
@@ -172,7 +172,7 @@ class ArticleController extends Controller
         $accessibilites = Accessibilite::all();
         $conclusions = Conclusion::all();
 
-        return view('articles.edit', compact('article'));
+        return view('articles.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
     /**
