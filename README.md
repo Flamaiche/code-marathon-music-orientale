@@ -154,6 +154,6 @@ php artisan db:seed
 
 ```
 
-À partir de là, votre site doit être visible avec l'url : `http://marathon/~but25_groupeXX` avec `XX` votre numéro
+À partir de là, votre site doit être visible avec l'url : `http://marathon/~but25_groupe8` avec `8` votre numéro
 de groupe.
 

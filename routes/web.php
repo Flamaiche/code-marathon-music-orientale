@@ -2,8 +2,13 @@
 
 use App\Http\Controllers\UserController;
 use App\Models\User;
+use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Route;
 
+
+## ==============================
+## ROUTE VISITOR
+## ==============================
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,3 +34,5 @@ Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show')
     //->name('users.follow');
 
 
+
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
