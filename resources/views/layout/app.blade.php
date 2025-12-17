@@ -10,7 +10,9 @@
 <body>
 <header>
     <div class="header-container">
+        <a href="{{ route('accueil') }}">
     <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
+    </a>
     <nav class="container">
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles.index') }}">Articles</a>
