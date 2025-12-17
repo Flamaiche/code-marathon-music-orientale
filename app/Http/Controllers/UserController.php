@@ -91,7 +91,7 @@ class UserController extends Controller
 
         $followings = $user->suivis;
 
-        return view('users.me', compact(
+        return view('home', compact(
             'user',
             'draftArticles',
             'likedArticles',

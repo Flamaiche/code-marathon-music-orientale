@@ -30,10 +30,10 @@
 
                 </article>
             </div>
-            
         @empty
             <p>Aucun article disponible pour le moment.</p>
         @endforelse
     </section>
     </div>
+
 @endsection
