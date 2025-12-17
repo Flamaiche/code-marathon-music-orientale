@@ -83,15 +83,18 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        $article = Article::with([
+        $article->load([
             'editeur',
             'rythme',
             'accessibilite',
             'conclusion',
 //            'commentaires',
 //            'likes',
-        ])
-            ->where('en_ligne', true);
+        ]);
+
+        if (!$article->en_ligne && auth()->id() !== $article->user_id) {
+            abort(404);
+        }
 
         $article->increment('nb_vues');
 
