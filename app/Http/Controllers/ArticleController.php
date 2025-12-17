@@ -53,7 +53,7 @@ class ArticleController extends Controller
             'texte'          => 'required|string',
             'image'          => 'required|string',      // ou 'image' si upload
             'media'          => 'nullable|string',
-            'en_ligne'       => 'required|boolean',
+            'en_ligne'       => 'nullable|boolean',
             'rythme_id'      => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id'  => 'required|exists:conclusions,id',
@@ -65,7 +65,7 @@ class ArticleController extends Controller
             'texte'           => $validated['texte'],
             'image'           => $validated['image'],
             'media'           => $validated['media'] ?? null,
-            'en_ligne'        => $validated['en_ligne'],
+            'en_ligne'        => (bool) $validated['en_ligne'] ?? false,
             'nb_vues'         => 0,
             'user_id'         => auth()->id(), // auteur = utilisateur connecté
             'rythme_id'       => $validated['rythme_id'],
