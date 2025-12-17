@@ -2,6 +2,17 @@ html {
     position: relative;
     min-height: 100%;
 }
+@font-face {
+    font-family: 'Arumira';
+    src: url('../fonts/arumira/Arumira-Medium.otf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+h1, h2{
+    font-family: 'Arumira';
+}
 body {
     /* Margin bottom by footer height */
     background-color: #f4f2e5;
@@ -178,6 +189,7 @@ div#img{
 
 #article_details{
     font-size: 0.7rem;
+    width: 250px;
 }
 
 .article img{
