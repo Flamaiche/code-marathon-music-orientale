@@ -66,7 +66,7 @@
         @endauth
             @if($article->media)
                 <audio controls>
-                    <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                    <source src="{{$article->media }}" type="audio/mpeg">
                     Votre navigateur ne supporte pas la balise audio.
                 </audio>
             @endif
