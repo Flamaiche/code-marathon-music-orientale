@@ -45,6 +45,9 @@ Route::middleware('auth')->group(function () {
         ->middleware('auth')
         ->name('users.follow');
 
+    Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
+        ->name('articles.avis.store');
+
     Route::get('/articles-create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 
