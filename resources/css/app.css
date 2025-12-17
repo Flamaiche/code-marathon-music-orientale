@@ -118,14 +118,23 @@ article{
     display: flex;
     flex-direction: column;
        justify-content: flex-start;
+       align-items: center;
     margin-bottom: 10%;
+}
+
+div#img{
+    width : 300px;
+    height : 200px;
 }
 
 .article{
     display : flex;
      max-height: 200px;
+     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+     border-radius: 25px;
      margin : 25px;
      flex-direction: row;
+     max-width: 650px;
     background-color: rgba(#daa52075);
 }
 
@@ -133,33 +142,47 @@ article{
         margin-left: 15px;
         justify-content: center ;
         position : relative
+
+}
+
+.article_desc p {
+    margin-top : 25px;
 }
 
 .article_desc #auteur{
     position: absolute;
     top : 25%;
-    left: 25%;
+    left:20%;
 }
 .article_desc #date{
     position: absolute;
     top : 25%;
-    left: 5%;
+    left: 0%;
 }
 
 .article_desc a{
+    position : absolute;
+    bottom :10%;
+    right : 5%;
     text-decoration: none;
     color : white;
     background-color: #daa520;
-    padding: 5px 25px 5px 25px;
+    padding: 10px 20px 10px 20px;
     border-radius: 25px;
+    justify-content: center;
 }
 
 .article_desc a:hover{
     text-decoration: underline;
 }
 
+#article_details{
+    font-size: 0.7rem;
+}
+
 .article img{
       aspect-ratio: 1/1;
   object-fit: contain;
   max-width: 200px;
+  border-radius: 25px;
 }
