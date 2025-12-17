@@ -21,11 +21,18 @@
             <a href="{{ route('articles.index') }}">Articles</a>
 
             @auth
-                <a href="{{ route('articles.create') }}">Créer un article</a>
+                    
+        @can('create', Article::class)
+            <p>
+                <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
+            </p>
+        @endcan
+    
 
                 <a href="{{ route('home') }}">
                     {{ Auth::user()->name }}
                 </a>
+                <a href="{{route('articles.create')}}">Céer un article</a>
                 <a href="{{ route('logout') }}"
                    onclick="document.getElementById('logout').submit(); return false;">
                     Logout
