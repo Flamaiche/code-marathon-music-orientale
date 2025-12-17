@@ -9,6 +9,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Article extends Model
 {
+    protected $fillable = [
+        'titre',
+        'resume',
+        'texte',
+        'image',
+        'media',
+        'en_ligne',
+        'nb_vues',
+        'user_id',
+        'rythme_id',
+        'accessibilite_id',
+        'conclusion_id',
+    ];
+
     protected $guarded = [];
 
     public function editeur(): BelongsTo {

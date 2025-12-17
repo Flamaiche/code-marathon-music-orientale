@@ -28,17 +28,24 @@ Route::get('/home', function () {
 
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
-// todo : mettre dans le middleware auth
-//Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
-    //->middleware('auth')
-    //->name('users.follow');
-
-
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
 
-Route::get('/me', [UserController::class, 'me'])
-    ->middleware('auth')
-    ->name('users.me');
+## ==============================
+## ROUTE AUTH
+## ==============================
+Route::middleware('auth')->group(function () {
+
+    Route::get('/me', [UserController::class, 'me'])
+        ->middleware('auth')
+        ->name('users.me');
+    Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
+        ->middleware('auth')
+        ->name('users.follow');
+
+    Route::get('/articles-create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+
+});
