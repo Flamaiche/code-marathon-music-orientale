@@ -33,24 +33,25 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [UserController::class, 'me'])
         ->middleware('auth')
         ->name('home');
+
+
     Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
         ->middleware('auth')
         ->name('users.follow');
 
+
     Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
         ->name('articles.avis.store');
+
 
     Route::post('/articles/{article}/react', [ArticleController::class, 'react'])
         ->middleware('auth')
         ->name('articles.react');
-
     Route::get('/articles-create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
-
     Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
     Route::patch('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
     Route::patch('/articles/{article}/activate', [ArticleController::class, 'activate'])->name('articles.activate');
-
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 
 });
