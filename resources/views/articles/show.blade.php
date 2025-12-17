@@ -72,7 +72,7 @@
             @endif
 
             <p>
-                {{ $article->texte }}
+                {!! $article->texte !!}
             </p>
 
             <div class="conclusion">
