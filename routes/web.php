@@ -39,3 +39,8 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
+
+
+Route::get('/me', [UserController::class, 'me'])
+    ->middleware('auth')
+    ->name('users.me');
