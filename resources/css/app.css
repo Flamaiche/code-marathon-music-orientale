@@ -4,26 +4,92 @@ html {
 }
 body {
     /* Margin bottom by footer height */
-    margin-bottom: 30px;
+    background-color: #f4f2e5;
+
 }
 
 main {
     min-height: 80vh;
-    display: flex;
     align-items: center;
     justify-content: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #822402;
+    color: #f4f2e5;
+    font-family: 'Arumira-Medium', sans-serif;
+    height: 4rem;
+}
+
+header nav {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    height: 100%;
+    padding: 0 1rem;
+}
+
+header nav a {
+    color: #f4f2e5;
+    text-decoration: none;
+    margin: 0 1rem;
+}
+
+header nav a:hover {
+    color: #f4f2e5;
+    text-decoration: underline  ;
+    margin: 0 1rem;
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.header-container img {
+    max-height: 16rem;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto; 
 }
 
 footer {
     position: absolute;
     bottom: 0;
     width: 100%;
+    padding : 25px;
+    display : flex;
 
     /* Set the fixed height of the footer here */
     height: 30px;
-    background-color: #f5f5f5;
+<<<<<<< HEAD
+=======
+    background-color: #822402;
+    justify-content: center ;
+    align-items: center;
+    color : white;
+}
+footer a {
+    color : white;
+    text-decoration: none;
+    margin : 0 30px 0 30px;
+>>>>>>> a6a14ed16453fe670ac4bb21a504941313b28fa8
 }
 
+footer a:hover {
+    text-decoration: underline;
+}
+
+#infos{
+    margin-left: 50%;
+}
 .app-info {
     font-weight: bold;
     font-size: 1.5em;
@@ -34,3 +100,20 @@ footer {
     box-shadow: #333333 2px 2px 2px;
 }
 
+.recent {
+    display : flex;
+}
+
+article{
+    margin: 50px;
+}
+
+.recent a {
+    text-decoration: none;
+    color : black;
+    
+}
+
+.recent a:hover{
+    text-decoration: underline;
+}

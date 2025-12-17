@@ -3,33 +3,50 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Article extends Model
 {
+    protected $fillable = [
+        'titre',
+        'resume',
+        'texte',
+        'image',
+        'media',
+        'en_ligne',
+        'nb_vues',
+        'user_id',
+        'rythme_id',
+        'accessibilite_id',
+        'conclusion_id',
+    ];
+
     protected $guarded = [];
 
-    public function editeur() {
+    public function editeur(): BelongsTo {
         return $this->belongsTo(User::class, "user_id");
     }
 
-    public function avis() {
+    public function avis(): HasMany {
         return $this->hasMany(Avis::class);
     }
 
-    public function likes() {
+    public function likes(): BelongsToMany {
         return $this->belongsToMany(User::class, 'likes')->withPivot("nature");
     }
 
-    public function accessibilite() {
+    public function accessibilite(): BelongsTo {
         return $this->belongsTo(Accessibilite::class);
     }
     
 
-    public function conclusion() {
+    public function conclusion(): BelongsTo {
         return $this->belongsTo(Conclusion::class);
     }
 
-    public function rythme() {
+    public function rythme(): BelongsTo {
         return $this->belongsTo(Rythme::class);
     }
 
