@@ -72,4 +72,31 @@ class UserController extends Controller
 
         return back();
     }
+
+    public function me(): View
+    {
+        $user = auth()->user();
+
+        $user->load([
+            'mesArticles.rythme',
+            'mesArticles.accessibilite',
+            'likes',
+            'suivis',
+        ]);
+
+        $draftArticles = $user->mesArticles
+            ->where('en_ligne', 0);
+
+        $likedArticles = $user->likes;
+
+        $followings = $user->suivis;
+
+        return view('users.me', compact(
+            'user',
+            'draftArticles',
+            'likedArticles',
+            'followings',
+        ));
+    }
+
 }
