@@ -70,7 +70,7 @@ class ArticleController extends Controller
             'texte'           => $validated['texte'],
             'image'           => $validated['image'],
             'media'           => $validated['media'] ?? null,
-            'en_ligne'        => (bool) $validated['en_ligne'] ?? false,
+            'en_ligne'        => $request->boolean('en_ligne'),
             'nb_vues'         => 0,
             'user_id'         => auth()->id(), // auteur = utilisateur connecté
             'rythme_id'       => $validated['rythme_id'],
@@ -141,7 +141,7 @@ class ArticleController extends Controller
             'texte'             => $validated['texte'],
             'image'             => $validated['image'],
             'media'             => $validated['media'] ?? $article->media,
-            'en_ligne'          => (bool) ($validated['en_ligne'] ?? false),
+            'en_ligne'          => $request->boolean('en_ligne'),
             'rythme_id'         => $validated['rythme_id'],
             'accessibilite_id'  => $validated['accessibilite_id'],
             'conclusion_id'     => $validated['conclusion_id'],
