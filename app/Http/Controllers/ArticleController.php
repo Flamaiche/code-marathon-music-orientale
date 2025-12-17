@@ -64,8 +64,8 @@ class ArticleController extends Controller
 //            'likes',
         ])
             // todo : uncomment in the next ticket
-//            ->where('en_ligne', true)
-            ->findOrFail($article);
+//            ->where('en_ligne', true);
+        ;
 
         $article->increment('nb_vues');
 
