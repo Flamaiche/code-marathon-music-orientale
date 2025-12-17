@@ -94,4 +94,21 @@
         @endcan
     @endcan
 
+    {{-- Liste des avis --}}
+    <div class="avis">
+        <h2>Avis des lecteurs</h2>
+
+        @forelse($article->avis as $avis)
+            <div class="avis_item">
+                <p>
+                    <strong>{{ $avis->user->name ?? 'Utilisateur supprimé' }}</strong>
+                    <span> – {{ $avis->created_at->format('d/m/Y H:i') }}</span>
+                </p>
+                <p>{{ $avis->contenu }}</p>
+            </div>
+        @empty
+            <p>Aucun avis pour le moment.</p>
+        @endforelse
+    </div>
+
 @endsection
