@@ -27,7 +27,8 @@ class ArticleController extends Controller
                             ->where('user_id', $user->id);
                     });
                 }
-            });
+            })
+            ->latest();
 
         // Filtres éventuels
         if ($request->filled('rythme')) {
