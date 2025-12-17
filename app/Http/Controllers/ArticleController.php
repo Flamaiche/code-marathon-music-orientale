@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Conclusion;
+use App\Models\Rythme;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -55,6 +58,10 @@ class ArticleController extends Controller
 
         $articles = $query->get();
 
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
         return view('articles.index', compact('articles'));
     }
 
@@ -64,6 +71,10 @@ class ArticleController extends Controller
     public function create()
     {
         $this->authorize('create', Article::class);
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
 
         return view('articles.create');
     }
@@ -156,6 +167,10 @@ class ArticleController extends Controller
     public function edit(Article $article)
     {
         $this->authorize('update', $article);
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
 
         return view('articles.edit', compact('article'));
     }
