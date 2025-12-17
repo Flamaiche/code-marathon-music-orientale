@@ -16,7 +16,7 @@ h1, h2{
 body {
     /* Margin bottom by footer height */
     background-color: #f4f2e5;
-
+    font-family: 'Montserrat', sans-serif;
 }
 
 main {
@@ -27,7 +27,7 @@ main {
 
 header {
     display: flex;
-    justify-content: space-between;
+    margin: 0 auto;
     align-items: center;
     background-color: #822402;
     color: #f4f2e5;
@@ -55,14 +55,14 @@ header nav a:hover {
     margin: 0 1rem;
 }
 
-.header-container {
+.logo-container {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 1rem 0;
 }
 
-.header-container img {
+.logo-container img {
     max-height: 16rem;
 }
 
@@ -70,6 +70,41 @@ header nav a:hover {
     max-width: 1300px;
     margin: 0 auto; 
 }
+
+.articles-bg {
+    position: relative;
+    padding: 2rem;
+    width: 100%;
+    background-image: url('../images/arch.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.articles-bg a {
+    color: #f4f2e5;
+    text-decoration: none;
+}
+
+
+.read-article{
+    bottom: 5px;
+    color: #f4f2e5 !important;
+    background-color: #daa520;
+    padding: 0.6rem;
+    border-radius: 25px;
+}
+
+.read-article a {
+    color: #f4f2e5;
+    text-decoration: none;
+}
+
+.read-article i {   
+    color: #f4f2e5;
+    text-decoration: none;
+}
+
 
 footer {
 
