@@ -13,11 +13,9 @@
             <p>
                 lu par {{ $article->nb_vues }} personnes
                 <br>
-                {{ $article->rythme->texte }}
+                rythme : {{ $article->rythme->texte }}
                 <br>
-                {{ $article->accessibilite->texte }}
-                <br>
-                {{ $article->conclusion->texte }}
+                accessibilité : {{ $article->accessibilite->texte }}
             </p>
         </div>
 
@@ -39,7 +37,7 @@
             <div class="conclusion">
                 <p>
                     <br>
-                    {{ $article->conclusion->texte }}
+                    conclusion : {{ $article->conclusion->texte }}
                 </p>
             </div>
         </div>
