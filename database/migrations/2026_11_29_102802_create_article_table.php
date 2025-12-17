@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('resume');
             $table->text('texte');
             $table->string('image');
-            $table->string('media');
+            $table->string('media')->nullable();
 	        $table->boolean("en_ligne");
             $table->integer('nb_vues')->default(0);
             $table->foreignIdFor(\App\Models\User::class)->constrained()

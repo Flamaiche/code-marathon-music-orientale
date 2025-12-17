@@ -16,12 +16,15 @@
                 {{ $article->rythme->texte }}
                 <br>
                 {{ $article->accessibilite->texte }}
+                <br>
+                {{ $article->conclusion->texte }}
             </p>
         </div>
 
         <div id="article_txt">
             <h1>{{ $article->titre }}</h1>
 
+            {{-- Audio lié à l’article (optionnel) --}}
             @if($article->media)
                 <audio controls>
                     <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
@@ -74,5 +77,21 @@
         @endauth
 
     </div>
+
+    @can('update', $article)
+        {{-- Bouton modifier --}}
+        <a href="{{ route('articles.edit', $article) }}">Modifier</a>
+
+        @can('publish', $article)
+            {{-- Bouton activer (si pas encore en ligne) --}}
+            @if(! $article->en_ligne)
+                <form action="{{ route('articles.activate', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit">Activer</button>
+                </form>
+            @endif
+        @endcan
+    @endcan
 
 @endsection
