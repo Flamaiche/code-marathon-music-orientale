@@ -2,6 +2,17 @@ html {
     position: relative;
     min-height: 100%;
 }
+@font-face {
+    font-family: 'Arumira';
+    src: url('../fonts/arumira/Arumira-Medium.otf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+h1, h2{
+    font-family: 'Arumira';
+}
 body {
     /* Margin bottom by footer height */
     background-color: #f4f2e5;
@@ -55,22 +66,15 @@ header nav a:hover {
     max-height: 16rem;
 }
 
-.container {
+.container, main{
     max-width: 1300px;
     margin: 0 auto; 
 }
 
 footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
+
     padding : 25px;
     display : flex;
-
-    /* Set the fixed height of the footer here */
-    height: 30px;
-<<<<<<< HEAD
-=======
     background-color: #822402;
     justify-content: center ;
     align-items: center;
@@ -80,7 +84,7 @@ footer a {
     color : white;
     text-decoration: none;
     margin : 0 30px 0 30px;
->>>>>>> a6a14ed16453fe670ac4bb21a504941313b28fa8
+
 }
 
 footer a:hover {
@@ -116,4 +120,122 @@ article{
 
 .recent a:hover{
     text-decoration: underline;
+}
+
+
+/* articles.index*/
+
+.articles{
+    display: flex;
+    flex-direction: column;
+       justify-content: flex-start;
+       align-items: center;
+    margin-bottom: 10%;
+}
+
+div#img{
+    width : 300px;
+    height : 200px;
+}
+
+.article{
+    display : flex;
+     max-height: 200px;
+     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+     border-radius: 25px;
+     margin : 25px;
+     flex-direction: row;
+     max-width: 650px;
+    background-color: rgba(#daa52075);
+}
+
+.article_desc{
+        margin-left: 15px;
+        justify-content: center ;
+        position : relative
+
+}
+
+.article_desc p {
+    margin-top : 25px;
+}
+
+.article_desc #auteur{
+    position: absolute;
+    top : 25%;
+    left:20%;
+}
+.article_desc #date{
+    position: absolute;
+    top : 25%;
+    left: 0%;
+}
+
+.article_desc a{
+    position : absolute;
+    bottom :10%;
+    right : 5%;
+    text-decoration: none;
+    color : white;
+    background-color: #daa520;
+    padding: 10px 20px 10px 20px;
+    border-radius: 25px;
+    justify-content: center;
+}
+
+.article_desc a:hover{
+    text-decoration: underline;
+}
+
+#article_details{
+    font-size: 0.7rem;
+    width: 250px;
+}
+
+.article_main{
+    margin-top : 25px;
+    display: flex;
+           justify-content:center;
+       
+}
+audio{
+    width: 75%;
+}
+.info_article{
+    flex-basis: 20%;
+}
+
+#article_txt{
+    width : 50%;
+}
+
+#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+audio {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 25px;
+}
+
+.info_article{
+    justify-content: center;
+    align-items: center;
+}
+
+.info_article h3{
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px;
+text-align: center;
+margin-right: 50%;
+}
+
+.article img, .info_article img{
+      aspect-ratio: 1/1;
+  object-fit: contain;
+  max-width: 200px;
+  border-radius: 25px;
 }

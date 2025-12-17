@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <title>{{ isset($title) ? $title : "Page en cours" }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 <header>
     <div class="header-container">
+        <a href="{{ route('accueil') }}">
     <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
+    </a>
     <nav class="container">
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles.index') }}">Articles</a>
@@ -42,7 +44,8 @@
 <a href="">Mention Légale</a>
 <a href="">Rédacteurs</a>
 <a href="{{route('contact')}}">Contact</a>
-</div>
+
 </footer>
+
 </body>
 </html>
