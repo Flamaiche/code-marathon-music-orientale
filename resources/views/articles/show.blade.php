@@ -12,11 +12,13 @@
 
             <p>
                 lu par {{ $article->nb_vues }} personnes
+</p>
+<span >
                 <br>
                 {{ $article->rythme->texte }}
                 <br>
                 {{ $article->accessibilite->texte }}
-            </p>
+</span>
         </div>
 
         <div id="article_txt">
