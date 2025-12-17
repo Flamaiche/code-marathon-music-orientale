@@ -15,7 +15,7 @@
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles.index') }}">Articles</a>
         @auth
-            <a href="{{ route('users.me') }}">
+            <a href="{{ route('home') }}">
                 {{ Auth::user()->name }}
             </a>
             <a href="{{ route('logout') }}"
