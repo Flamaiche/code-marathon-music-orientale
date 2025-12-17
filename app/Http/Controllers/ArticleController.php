@@ -30,6 +30,16 @@ class ArticleController extends Controller
             })
             ->latest();
 
+        // Recherche texte (titre + résumé + texte)
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('titre', 'like', "%{$search}%")
+                    ->orWhere('resume', 'like', "%{$search}%")
+                    ->orWhere('texte', 'like', "%{$search}%");
+            });
+        }
+
         // Filtres éventuels
         if ($request->filled('rythme')) {
             $query->where('rythme_id', $request->input('rythme'));
