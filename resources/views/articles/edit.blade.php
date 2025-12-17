@@ -69,20 +69,42 @@
         </p>
 
         <p>
-            <label for="rythme_id">Rythme (id)</label><br>
-            <input type="number" id="rythme_id" name="rythme_id" value="{{ old('rythme_id', $article->rythme_id) }}">
+            <label for="rythme_id">Rythme</label><br>
+            <select id="rythme_id" name="rythme_id">
+                <option value="">-- Choisir un rythme --</option>
+                @foreach($rythmes as $rythme)
+                    <option value="{{ $rythme->id }}"
+                            {{ (string) old('rythme_id') === (string) $rythme->id ? 'selected' : '' }}>
+                        {{ $rythme->texte }}
+                    </option>
+                @endforeach
+            </select>
         </p>
 
         <p>
-            <label for="accessibilite_id">Accessibilité (id)</label><br>
-            <input type="number" id="accessibilite_id" name="accessibilite_id"
-                   value="{{ old('accessibilite_id', $article->accessibilite_id) }}">
+            <label for="accessibilite_id">Accessibilité</label><br>
+            <select id="accessibilite_id" name="accessibilite_id">
+                <option value="">-- Choisir une accessibilité --</option>
+                @foreach($accessibilites as $accessibilite)
+                    <option value="{{ $accessibilite->id }}"
+                            {{ (string) old('accessibilite_id') === (string) $accessibilite->id ? 'selected' : '' }}>
+                        {{ $accessibilite->texte }}
+                    </option>
+                @endforeach
+            </select>
         </p>
 
         <p>
-            <label for="conclusion_id">Conclusion (id)</label><br>
-            <input type="number" id="conclusion_id" name="conclusion_id"
-                   value="{{ old('conclusion_id', $article->conclusion_id) }}">
+            <label for="conclusion_id">Conclusion</label><br>
+            <select id="conclusion_id" name="conclusion_id">
+                <option value="">-- Choisir une conclusion --</option>
+                @foreach($conclusions as $conclusion)
+                    <option value="{{ $conclusion->id }}"
+                            {{ (string) old('conclusion_id') === (string) $conclusion->id ? 'selected' : '' }}>
+                        {{ $conclusion->texte }}
+                    </option>
+                @endforeach
+            </select>
         </p>
 
         <button type="submit">Enregistrer les modifications</button>
