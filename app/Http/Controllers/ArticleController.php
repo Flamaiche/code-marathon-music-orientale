@@ -12,9 +12,10 @@ class ArticleController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Article::class);
+
         $query = Article::query()
-            // todo : uncomment in the next ticket
-//            ->where('en_ligne', true)
+            ->where('en_ligne', true)
             ->with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
 
         if ($request->filled('rythme')) {
@@ -39,6 +40,8 @@ class ArticleController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Article::class);
+
         return view('articles.create');
     }
 
@@ -47,6 +50,8 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Article::class);
+
         $validated = $request->validate([
             'titre'          => 'required|string|max:255',
             'resume'         => 'required|string',
@@ -123,5 +128,16 @@ class ArticleController extends Controller
     public function destroy(Article $article)
     {
         //
+    }
+
+    public function activate(Article $article)
+    {
+        $this->authorize('publish', $article);
+
+        $article->update([
+            'en_ligne'  => true
+        ]);
+
+        return back()->with('sucess', 'Article activé');
     }
 }
