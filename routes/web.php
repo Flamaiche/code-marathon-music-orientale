@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\UserController;
+use App\Models\User;
 use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,8 +26,16 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
+
+// todo : mettre dans le middleware auth
+//Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
+    //->middleware('auth')
+    //->name('users.follow');
 
 
+
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
