@@ -96,6 +96,32 @@
     <div class="avis">
         <h2>Avis des lecteurs</h2>
 
+        {{-- Formulaire pour ajouter un avis --}}
+        @auth
+            <div class="avis_form">
+                <h3>Ajouter votre avis</h3>
+
+                @if ($errors->any())
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                <form action="{{ route('articles.avis.store', $article) }}" method="POST">
+                    @csrf
+                    <textarea
+                            name="contenu"
+                            rows="3"
+                            placeholder="Votre avis..."
+                    >{{ old('contenu') }}</textarea>
+
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
+        @endauth
+
         @forelse($article->avis as $avis)
             <div class="avis_item">
                 <p>
@@ -103,6 +129,20 @@
                     <span> – {{ $avis->created_at->format('d/m/Y H:i') }}</span>
                 </p>
                 <p>{{ $avis->contenu }}</p>
+
+                @can('update', $avis)
+                    <a href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
+                @endcan
+
+                @can('delete', $avis)
+                    <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="display:inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Supprimer cet avis ?')">
+                            Supprimer
+                        </button>
+                    </form>
+                @endcan
             </div>
         @empty
             <p>Aucun avis pour le moment.</p>
