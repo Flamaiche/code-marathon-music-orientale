@@ -53,6 +53,9 @@
                 @endif
             </p>
 
+            <p>{{ $likesCount }} like(s)</p>
+            <p>{{ $dislikesCount }} dislike(s)</p>
+
             <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
                 @csrf
                 <input type="hidden" name="nature" value="1">
@@ -69,6 +72,7 @@
                 </button>
             </form>
         @endauth
+
     </div>
 
 @endsection
