@@ -17,8 +17,9 @@
     <nav class="container">
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles.index') }}">Articles</a>
+        <a href="{{route('articles.create')}}">Créer un article </a>
         @auth
-            <a href="{{ route('users.me') }}">
+             <a href="{{ route('users.show', ['user' => auth()->id()]) }}">
                 {{ Auth::user()->name }}
             </a>
             <a href="{{ route('logout') }}"
