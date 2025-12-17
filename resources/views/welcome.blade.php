@@ -18,13 +18,13 @@
 
             <p>
                 Par {{ $article->editeur->name }}
-                {{ $article->updated_at->format('d/m/Y') }}
+                
             </p>
 
             <p><strong>Résumé :</strong> {{ $article->resume }}</p>
 
 
-            <a href="{{ route('articles.show', $article) }}">Lire l’article</a>
+            <a href="{{ route('articles.show', $article) }}">Lire l’article <i class='bx bx-right-arrow-alt'></i></a>
 
         </article>
 

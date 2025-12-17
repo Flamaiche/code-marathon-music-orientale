@@ -2,47 +2,77 @@
 
 @section('contenu')
 
-    <img src="{{ $article->image }}" alt="">
-    <h1>{{ $article->titre }}</h1>
-    <h3>{{ $article->editeur->name }}</h3>
+    <div class="article_main">
+        <div class="info_article">
+            <img src="{{ $article->image }}" alt="">
 
-    <p>
-        {{ $article->texte }}
-    </p>
+            <h3>{{ $article->editeur->name }}</h3>
 
-    <span>{{ $article->updated_at }}</span>
+            <span>{{ $article->updated_at->format('d/m/Y') }}</span>
 
-    <p>lu {{ $article->nb_vues }}</p>
-    <p>{{ $likesCount }} like(s)</p>
-    <p>{{ $dislikesCount }} dislike(s)</p>
+            <p>
+                lu par {{ $article->nb_vues }} personnes
+                <br>
+                {{ $article->rythme->texte }}
+                <br>
+                {{ $article->accessibilite->texte }}
+            </p>
+        </div>
 
-    @auth
-        <p>
-            Mon avis sur cet article :
-            @if($currentReaction === 1)
-                Tu aimes cet article.
-            @elseif($currentReaction === -1)
-                Tu n’aimes pas cet article.
-            @else
-                Tu n’as pas encore donné ton avis.
+        <div id="article_txt">
+            <h1>{{ $article->titre }}</h1>
+
+            @if($article->media)
+                <audio controls>
+                    <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                    Votre navigateur ne supporte pas la balise audio.
+                </audio>
             @endif
-        </p>
 
-        <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
-            @csrf
-            <input type="hidden" name="nature" value="1">
-            <button type="submit">
-                👍 J’aime
-            </button>
-        </form>
+            <p>
+                {{ $article->texte }}
+            </p>
 
-        <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
-            @csrf
-            <input type="hidden" name="nature" value="-1">
-            <button type="submit">
-                👎 Je n’aime pas
-            </button>
-        </form>
-    @endauth
+            <div class="conclusion">
+                <p>
+                    <br>
+                    {{ $article->conclusion->texte }}
+                </p>
+            </div>
+        </div>
+
+        @auth
+            <p>
+                Mon avis sur cet article :
+                @if($currentReaction === 1)
+                    Tu aimes cet article.
+                @elseif($currentReaction === -1)
+                    Tu n’aimes pas cet article.
+                @else
+                    Tu n’as pas encore donné ton avis.
+                @endif
+            </p>
+
+            <p>{{ $likesCount }} like(s)</p>
+            <p>{{ $dislikesCount }} dislike(s)</p>
+
+            <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
+                @csrf
+                <input type="hidden" name="nature" value="1">
+                <button type="submit">
+                    👍 J’aime
+                </button>
+            </form>
+
+            <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
+                @csrf
+                <input type="hidden" name="nature" value="-1">
+                <button type="submit">
+                    👎 Je n’aime pas
+                </button>
+            </form>
+        @endauth
+
+    </div>
 
 @endsection
