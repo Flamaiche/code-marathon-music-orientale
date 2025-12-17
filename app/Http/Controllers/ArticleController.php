@@ -12,9 +12,10 @@ class ArticleController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Article::class);
+
         $query = Article::query()
-            // todo : uncomment in the next ticket
-//            ->where('en_ligne', true)
+            ->where('en_ligne', true)
             ->with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
 
         if ($request->filled('rythme')) {
@@ -39,6 +40,8 @@ class ArticleController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Article::class);
+
         return view('articles.create');
     }
 
@@ -47,13 +50,15 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Article::class);
+
         $validated = $request->validate([
             'titre'          => 'required|string|max:255',
             'resume'         => 'required|string',
             'texte'          => 'required|string',
             'image'          => 'required|string',      // ou 'image' si upload
             'media'          => 'nullable|string',
-            'en_ligne'       => 'required|boolean',
+            'en_ligne'       => 'nullable|boolean',
             'rythme_id'      => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id'  => 'required|exists:conclusions,id',
@@ -65,7 +70,7 @@ class ArticleController extends Controller
             'texte'           => $validated['texte'],
             'image'           => $validated['image'],
             'media'           => $validated['media'] ?? null,
-            'en_ligne'        => $validated['en_ligne'],
+            'en_ligne'        => (bool) $validated['en_ligne'] ?? false,
             'nb_vues'         => 0,
             'user_id'         => auth()->id(), // auteur = utilisateur connecté
             'rythme_id'       => $validated['rythme_id'],
@@ -83,15 +88,18 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        $article = Article::with([
+        $article->load([
             'editeur',
             'rythme',
             'accessibilite',
             'conclusion',
 //            'commentaires',
 //            'likes',
-        ])
-            ->where('en_ligne', true);
+        ]);
+
+        if (!$article->en_ligne && auth()->id() !== $article->user_id) {
+            abort(404);
+        }
 
         $article->increment('nb_vues');
 
@@ -103,7 +111,9 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        //
+        $this->authorize('update', $article);
+
+        return view('articles.edit', compact('article'));
     }
 
     /**
@@ -111,7 +121,35 @@ class ArticleController extends Controller
      */
     public function update(Request $request, Article $article)
     {
-        //
+        $this->authorize('update', $article);
+
+        $validated = $request->validate([
+            'titre'             => 'required|string|max:255',
+            'resume'            => 'required|string',
+            'texte'             => 'required|string',
+            'image'             => 'required|string',
+            'media'             => 'nullable|string',
+            'en_ligne'          => 'nullable|boolean',
+            'rythme_id'         => 'required|exists:rythmes,id',
+            'accessibilite_id'  => 'required|exists:accessibilites,id',
+            'conclusion_id'     => 'required|exists:conclusions,id',
+        ]);
+
+        $article->update([
+            'titre'             => $validated['titre'],
+            'resume'            => $validated['resume'],
+            'texte'             => $validated['texte'],
+            'image'             => $validated['image'],
+            'media'             => $validated['media'] ?? $article->media,
+            'en_ligne'          => (bool) ($validated['en_ligne'] ?? false),
+            'rythme_id'         => $validated['rythme_id'],
+            'accessibilite_id'  => $validated['accessibilite_id'],
+            'conclusion_id'     => $validated['conclusion_id'],
+        ]);
+
+        return redirect()
+            ->route('articles.show', $article)
+            ->with('success', 'Article mis à jour.');
     }
 
     /**
@@ -119,6 +157,23 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
-        //
+        $this->authorize('delete', $article);
+
+        $article->delete();
+
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Article supprimé.');
+    }
+
+    public function activate(Article $article)
+    {
+        $this->authorize('publish', $article);
+
+        $article->update([
+            'en_ligne'  => true
+        ]);
+
+        return back()->with('sucess', 'Article activé');
     }
 }
