@@ -1,5 +1,7 @@
 @extends("layout.app")
 
 @section('contenu')
-    <p>article.show</p>
-@endsection
+    <h1>{{$article->titre}}</h1>
+    
+    <p>{{$article->editeur->name}}</p>
+   @endsection
