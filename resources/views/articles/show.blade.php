@@ -16,6 +16,8 @@
                 {{ $article->rythme->texte }}
                 <br>
                 {{ $article->accessibilite->texte }}
+                <br>
+                {{ $article->conclusion->texte }}
             </p>
         </div>
 
