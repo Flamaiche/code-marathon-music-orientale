@@ -18,7 +18,7 @@
 
             <p>
                 Par {{ $article->editeur->name }}
-                {{ $article->updated_at->format('d/m/Y') }}
+                
             </p>
 
             <p><strong>Résumé :</strong> {{ $article->resume }}</p>

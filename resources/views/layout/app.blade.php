@@ -42,7 +42,8 @@
 <a href="">Mention Légale</a>
 <a href="">Rédacteurs</a>
 <a href="{{route('contact')}}">Contact</a>
-</div>
+
 </footer>
+
 </body>
 </html>
