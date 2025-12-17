@@ -44,3 +44,7 @@ Route::post('/articles', [ArticleController::class, 'store'])->name('articles.st
 Route::get('/me', [UserController::class, 'me'])
     ->middleware('auth')
     ->name('users.me');
+
+Route::middleware('auth')->group(function () {
+
+});
