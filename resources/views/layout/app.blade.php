@@ -10,26 +10,29 @@
 </head>
 <body>
 <header>
-    <div class="logo-container">
-    <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
-    </div>
-    <nav class="container">
-        <a href="{{ route('accueil') }}">Accueil</a>
-        <a href="{{ route('articles.index') }}">Articles</a>
-        @auth
-            <a href="{{ route('users.me') }}">
-                {{ Auth::user()->name }}
+    <div class="header-container">
+        <div class="logo-container">
+            <a href="{{ route('accueil') }}">
+                <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
             </a>
-            <a href="{{ route('logout') }}"
-            onclick="document.getElementById('logout').submit(); return false;">Logout</a>
-            <form id="logout" action="{{ route('logout') }}" method="post">
-                @csrf
-            </form>
-        @else
-            <a href="{{ route('login') }}">Login</a>
-            <a href="{{ route('register') }}">Register</a>
-        @endauth
-    </nav>
+        </div>
+        <nav class="container">
+            <a href="{{ route('accueil') }}">Accueil</a>
+            <a href="{{ route('articles.index') }}">Articles</a>
+            @auth
+                <a href="{{ route('home') }}">
+                    {{ Auth::user()->name }}
+                </a>
+                <a href="{{ route('logout') }}"
+                onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+                <form id="logout" action="{{ route('logout') }}" method="post">
+                    @csrf
+                </form>
+            @else
+                <a href="{{ route('login') }}">Login</a>
+                <a href="{{ route('register') }}">Register</a>
+            @endauth
+        </nav>
     </div>
 </header>
 

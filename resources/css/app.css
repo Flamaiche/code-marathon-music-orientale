@@ -100,7 +100,7 @@ header nav a:hover {
     text-decoration: none;
 }
 
-.read-article i {   
+.read-article i {
     color: #f4f2e5;
     text-decoration: none;
 }
@@ -232,6 +232,52 @@ div#img{
     object-fit: contain;
     max-width: 200px;
     border-radius: 25px;
+.article_main{
+    margin-top : 25px;
+    display: flex;
+           justify-content:center;
+
+}
+audio{
+    width: 75%;
+}
+.info_article{
+    flex-basis: 20%;
+}
+
+#article_txt{
+    width : 50%;
+}
+
+#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+audio {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 25px;
+}
+
+.info_article{
+    justify-content: center;
+    align-items: center;
+}
+
+.info_article h3{
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px;
+text-align: center;
+margin-right: 50%;
+}
+
+.article img, .info_article img{
+      aspect-ratio: 1/1;
+  object-fit: contain;
+  max-width: 200px;
+  border-radius: 25px;
 }
 
 .login-placement {

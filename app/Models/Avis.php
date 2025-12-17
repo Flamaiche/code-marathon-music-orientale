@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Avis extends Model
 {
+    protected $fillable = [
+        'contenu',
+        'article_id',
+        'user_id',
+    ];
 
     protected $table = 'avis';
 
