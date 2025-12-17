@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Models\User;
 use App\Http\Controllers\ArticleController;
@@ -10,9 +11,7 @@ use Illuminate\Support\Facades\Route;
 ## ROUTE VISITOR
 ## ==============================
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [HomeController::class, 'index'])->name("accueil");
 
 Route::get('/contact', function () {
     return view('contact');
