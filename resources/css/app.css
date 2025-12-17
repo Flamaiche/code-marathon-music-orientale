@@ -72,7 +72,8 @@ header nav a:hover {
 }
 
 .articles-bg {
-    padding: 1rem;
+    position: relative;
+    padding: 2rem;
     width: 100%;
     background-image: url('../images/arch.png');
     background-repeat: no-repeat;
@@ -87,6 +88,7 @@ header nav a:hover {
 
 
 .read-article{
+    bottom: 5px;
     color: #f4f2e5 !important;
     background-color: #daa520;
     padding: 0.6rem;

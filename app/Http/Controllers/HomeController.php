@@ -13,7 +13,7 @@ class HomeController extends Controller
             ->where('en_ligne', true)
             ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
             ->orderByDesc('created_at')
-            ->limit(5)
+            ->limit(4)
             ->get();
 
         return view('welcome', compact('articles'));
