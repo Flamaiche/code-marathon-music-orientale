@@ -237,7 +237,7 @@ b{
     text-decoration: none;
 }
 
-.lien:hover {
+.lien:hover h3 {
     background-color: #bc8f1d;
 }
 

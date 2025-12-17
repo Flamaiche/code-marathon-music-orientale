@@ -68,13 +68,13 @@
             {{-- Audio lié à l’article (optionnel) --}}
             @if($article->media)
                 <audio controls>
-                    <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                    <source src="{{$article->media }}" type="audio/mpeg">
                     Votre navigateur ne supporte pas la balise audio.
                 </audio>
             @endif
 
             <p>
-                {{ $article->texte }}
+                {!! $article->texte !!}
             </p>
 
             <div class="conclusion">
