@@ -28,14 +28,7 @@
 
         </div>
         </div>
-        
-            <div>
-                <h2>{{ $a->titre }}</h2>
-                <img src="{{ $a->image }}" alt="">
-                <p>{{ $a->resume }}</p>
-                <span>{{ $a->editeur->name }}</span>
-                <a href="{{ route('articles.show', ['article' => $a->id]) }}">Lire la suite</a>
-            </div>
+
             @can('update', $a)
                 {{-- Bouton modifier --}}
                 <a href="{{ route('articles.edit', $a) }}">Modifier</a>
