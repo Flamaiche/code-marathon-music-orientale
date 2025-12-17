@@ -27,7 +27,7 @@ main {
 
 header {
     display: flex;
-    margin: 0 auto;
+    justify-content: space-between;
     align-items: center;
     background-color: #822402;
     color: #f4f2e5;
@@ -55,14 +55,14 @@ header nav a:hover {
     margin: 0 1rem;
 }
 
-.logo-container {
+.header-container {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 1rem 0;
 }
 
-.logo-container img {
+.header-container img {
     max-height: 16rem;
 }
 
@@ -218,6 +218,33 @@ div#img{
     justify-content: center;
 }
 
+b{
+    font-weight:lighter;
+    font-size: 0.7rem;
+    margin : 0;
+}
+
+.like
+{
+    color : white;
+    background-color: #daa520;
+    border: 1px solid #daa520;
+    border-radius: 25px;
+    padding: 5px 10px 5px 10px;
+}
+
+.lien{
+    text-decoration: none;
+}
+
+.lien:hover h3 {
+    background-color: #bc8f1d;
+}
+
+.like:hover, .edit:hover {
+    background-color: #bc8f1d;
+    border: 1px solid #bc8f1d;
+}
 .article_desc a:hover{
     text-decoration: underline;
 }
@@ -227,16 +254,17 @@ div#img{
     width: 250px;
 }
 
-.article img{
+.article img {
     aspect-ratio: 1/1;
     object-fit: contain;
     max-width: 200px;
     border-radius: 25px;
+}
 .article_main{
     margin-top : 25px;
     display: flex;
            justify-content:center;
-
+       
 }
 audio{
     width: 75%;
@@ -263,9 +291,36 @@ audio {
 .info_article{
     justify-content: center;
     align-items: center;
+    width : 200px;
+}
+
+.info_article p {
+    margin :0;
+        max-width: 200px;
+    padding : 15px;
+}
+.info_article span{
+    padding : 15px;
+}
+
+#article_txt{
+    position : relative;
+}
+
+.edit{
+    position : absolute;
+    top : 5%;
+    right : 0;
+    text-decoration: none;
+     color : white;
+    background-color: #daa520;
+    border: 1px solid #daa520;
+    border-radius: 25px;
+    padding: 5px 10px 5px 10px;
 }
 
 .info_article h3{
+    color : white;
 background-color: #daa520;
 border-radius: 25px;
 padding : 5px;

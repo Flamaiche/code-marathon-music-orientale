@@ -6,43 +6,26 @@
         <div class="info_article">
             <img src="{{ $article->image }}" alt="">
 
-            <h3>{{ $article->editeur->name }}</h3>
+            {{-- Lien vers la page de l’utilisateur --}}
+            <a class="lien" href="{{ route('users.show', ['user' => $article->editeur->id]) }}">
+                <h3>{{ $article->editeur->name }}</h3>
+            </a>
 
             <span>{{ $article->updated_at->format('d/m/Y') }}</span>
 
             <p>
                 lu par {{ $article->nb_vues }} personnes
-                <br>
-                rythme : {{ $article->rythme->texte }}
-                <br>
-                accessibilité : {{ $article->accessibilite->texte }}
-            </p>
-        </div>
-
-        <div id="article_txt">
-            <h1>{{ $article->titre }}</h1>
-
-            {{-- Audio lié à l’article (optionnel) --}}
-            @if($article->media)
-                <audio controls>
-                    <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
-                    Votre navigateur ne supporte pas la balise audio.
-                </audio>
-            @endif
-
-            <p>
-                {{ $article->texte }}
             </p>
 
-            <div class="conclusion">
-                <p>
-                    <br>
-                    conclusion : {{ $article->conclusion->texte }}
-                </p>
-            </div>
+            <span>
+                <b>
+                    {{ $article->rythme->texte }}
+                    {{ $article->accessibilite->texte }}
+                </b>
+            </span>
+
             @auth
                 <p>
-                    Mon avis sur cet article :
                     @if($currentReaction === 1)
                         Tu aimes cet article.
                     @elseif($currentReaction === -1)
@@ -52,36 +35,62 @@
                     @endif
                 </p>
 
-                <p>{{ $likesCount }} like(s)</p>
-                <p>{{ $dislikesCount }} dislike(s)</p>
-
                 <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
                     @csrf
                     <input type="hidden" name="nature" value="1">
-                    <button type="submit">
-                        👍 J’aime
+                    <button class="like" type="submit">
+                        <i class='bx bx-like'></i> {{ $likesCount }}
                     </button>
                 </form>
 
                 <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
                     @csrf
                     <input type="hidden" name="nature" value="-1">
-                    <button type="submit">
-                        👎 Je n’aime pas
+                    <button class="like" type="submit">
+                        <i class='bx bx-dislike'></i> {{ $dislikesCount }}
                     </button>
                 </form>
             @endauth
         </div>
 
+        <div id="article_txt">
+            <h1>{{ $article->titre }}</h1>
 
+            {{-- Bouton edit pour l’auteur --}}
+            @auth
+                @if(Auth::id() === $article->user_id)
+                    <a class="edit" href="{{ route('articles.edit', ['article' => $article->id]) }}">
+                        <i class='bx bx-edit-alt'></i> edit
+                    </a>
+                @endif
+            @endauth
+
+            {{-- Audio lié à l’article (optionnel) --}}
+            @if($article->media)
+                <audio controls>
+                    <source src="{{$article->media }}" type="audio/mpeg">
+                    Votre navigateur ne supporte pas la balise audio.
+                </audio>
+            @endif
+
+            <p>
+                {!! $article->texte !!}
+            </p>
+
+            <div class="conclusion">
+                <p>
+                    <br>
+                    {{ $article->conclusion->texte }}
+                </p>
+            </div>
+        </div>
     </div>
 
+    {{-- Boutons admin (update/publish) --}}
     @can('update', $article)
-        {{-- Bouton modifier --}}
         <a href="{{ route('articles.edit', $article) }}">Modifier</a>
 
         @can('publish', $article)
-            {{-- Bouton activer (si pas encore en ligne) --}}
             @if(! $article->en_ligne)
                 <form action="{{ route('articles.activate', $article) }}" method="POST" style="display:inline">
                     @csrf
