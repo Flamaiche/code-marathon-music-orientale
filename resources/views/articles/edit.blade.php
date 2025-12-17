@@ -16,7 +16,7 @@
 
     <form action="{{ route('articles.update', $article) }}" method="POST" enctype="multipart/form-data">
         @csrf
-        @method('PUT')
+        @method('PATCH')
 
         <p>
             <label for="titre">Titre</label><br>
@@ -37,7 +37,7 @@
             <strong>Image actuelle :</strong> {{ $article->image }}</p>
         <p>
             <label for="image">Nouvelle image (upload)</label><br>
-            <input type="file" id="image" name="image" accept="image/*">
+            <input type="text" id="image" name="image" accept="image/*">
         </p>
 
         <p>
