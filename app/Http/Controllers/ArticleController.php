@@ -121,7 +121,35 @@ class ArticleController extends Controller
      */
     public function update(Request $request, Article $article)
     {
-        //
+        $this->authorize('update', $article);
+
+        $validated = $request->validate([
+            'titre'             => 'required|string|max:255',
+            'resume'            => 'required|string',
+            'texte'             => 'required|string',
+            'image'             => 'required|string',
+            'media'             => 'nullable|string',
+            'en_ligne'          => 'nullable|boolean',
+            'rythme_id'         => 'required|exists:rythmes,id',
+            'accessibilite_id'  => 'required|exists:accessibilites,id',
+            'conclusion_id'     => 'required|exists:conclusions,id',
+        ]);
+
+        $article->update([
+            'titre'             => $validated['titre'],
+            'resume'            => $validated['resume'],
+            'texte'             => $validated['texte'],
+            'image'             => $validated['image'],
+            'media'             => $validated['media'] ?? $article->media,
+            'en_ligne'          => (bool) ($validated['en_ligne'] ?? false),
+            'rythme_id'         => $validated['rythme_id'],
+            'accessibilite_id'  => $validated['accessibilite_id'],
+            'conclusion_id'     => $validated['conclusion_id'],
+        ]);
+
+        return redirect()
+            ->route('articles.show', $article)
+            ->with('success', 'Article mis à jour.');
     }
 
     /**
@@ -129,7 +157,13 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
-        //
+        $this->authorize('delete', $article);
+
+        $article->delete();
+
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Article supprimé.');
     }
 
     public function activate(Article $article)
