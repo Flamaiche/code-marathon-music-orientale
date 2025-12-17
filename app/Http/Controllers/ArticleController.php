@@ -48,8 +48,7 @@ class ArticleController extends Controller
 //            ->where('en_ligne', true)
             ->findOrFail($article);
 
-        // todo : uncomment next ticket
-//        $article->increment('nb_vues');
+        $article->increment('nb_vues');
 
         return view('articles.show', compact('article'));
     }
