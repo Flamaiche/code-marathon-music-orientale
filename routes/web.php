@@ -40,8 +40,16 @@ Route::middleware('auth')->group(function () {
         ->name('users.follow');
 
 
+    Route::get('/articles/{article}/avis-create', [AvisController::class, 'create'])
+        ->name('articles.avis.create');
     Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
         ->name('articles.avis.store');
+    Route::get('/articles/{article}/avis/{avis}/edit', [AvisController::class, 'edit'])
+        ->name('articles.avis.edit');
+    Route::patch('/articles/{article}/avis/{avis}', [AvisController::class, 'update'])
+        ->name('articles.avis.update');
+    Route::delete('/articles/{article}/avis/{avis}', [AvisController::class, 'destroy'])
+        ->name('articles.avis.destroy');
 
 
     Route::post('/articles/{article}/react', [ArticleController::class, 'react'])
