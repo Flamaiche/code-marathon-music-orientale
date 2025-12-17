@@ -1,5 +1,77 @@
-@extends("layout.app")
+@extends('layout.app')
 
 @section('contenu')
-    <p>article.edit</p>
+    <h1>Modifier l’article : {{ $article->titre }}</h1>
+
+    @if ($errors->any())
+        <div>
+            <h2>Erreurs :</h2>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('articles.update', $article) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
+
+        <p>
+            <label for="titre">Titre</label><br>
+            <input type="text" id="titre" name="titre" value="{{ old('titre', $article->titre) }}">
+        </p>
+
+        <p>
+            <label for="resume">Résumé</label><br>
+            <textarea id="resume" name="resume" rows="3">{{ old('resume', $article->resume) }}</textarea>
+        </p>
+
+        <p>
+            <label for="texte">Texte</label><br>
+            <textarea id="texte" name="texte" rows="6">{{ old('texte', $article->texte) }}</textarea>
+        </p>
+
+        <p>
+            <strong>Image actuelle :</strong> {{ $article->image }}</p>
+        <p>
+            <label for="image">Nouvelle image (upload)</label><br>
+            <input type="file" id="image" name="image" accept="image/*">
+        </p>
+
+        <p>
+            <strong>Media actuel :</strong> {{ $article->media ?? 'aucun' }}</p>
+        <p>
+            <label for="media">Nouveau media (optionnel)</label><br>
+            <input type="file" id="media" name="media" accept="audio/*,video/*">
+        </p>
+
+        <p>
+            <label for="en_ligne">
+                <input type="checkbox" id="en_ligne" name="en_ligne" value="1"
+                        {{ old('en_ligne', $article->en_ligne) ? 'checked' : '' }}>
+                Article en ligne
+            </label>
+        </p>
+
+        <p>
+            <label for="rythme_id">Rythme (id)</label><br>
+            <input type="number" id="rythme_id" name="rythme_id" value="{{ old('rythme_id', $article->rythme_id) }}">
+        </p>
+
+        <p>
+            <label for="accessibilite_id">Accessibilité (id)</label><br>
+            <input type="number" id="accessibilite_id" name="accessibilite_id"
+                   value="{{ old('accessibilite_id', $article->accessibilite_id) }}">
+        </p>
+
+        <p>
+            <label for="conclusion_id">Conclusion (id)</label><br>
+            <input type="number" id="conclusion_id" name="conclusion_id"
+                   value="{{ old('conclusion_id', $article->conclusion_id) }}">
+        </p>
+
+        <button type="submit">Enregistrer les modifications</button>
+    </form>
 @endsection
