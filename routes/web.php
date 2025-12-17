@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvisController;
 use App\Http\Controllers\UserController;
 use App\Models\User;
 use App\Http\Controllers\ArticleController;
