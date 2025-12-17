@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -10,13 +11,24 @@ class ArticleController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(Request $request, ?User $user = null)
     {
-        $this->authorize('viewAny', Article::class);
+        $user = $user ?? auth()->user();
 
         $query = Article::query()
-            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
+            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
+            ->where(function ($q) use ($user) {
+                $q->where('en_ligne', true);
 
+                if ($user) {
+                    $q->orWhere(function ($q2) use ($user) {
+                        $q2->where('en_ligne', false)
+                            ->where('user_id', $user->id);
+                    });
+                }
+            });
+
+        // Filtres éventuels
         if ($request->filled('rythme')) {
             $query->where('rythme_id', $request->input('rythme'));
         }
