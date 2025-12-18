@@ -8,6 +8,7 @@
             <p>Nom : {{ $user->name }}</p>
             <p>Email : {{ $user->email }}</p>
         </div>
+
         <h2>Mes suivis</h2>
         <div class="followed">
             @forelse($followings as $u)
@@ -20,25 +21,26 @@
                 <p>Tu ne suis encore personne.</p>
             @endforelse
         </div>
+
         <div class="article_perso">
             <div class="article_encours">
                 <h2>Mes articles en cours de rédaction</h2>
                 @forelse($draftArticles as $article)
                     <div>
                         <a href="{{  route('articles.show', ['article' => $article->id])  }}">
-                         <i class='bx bx-edit' ></i>   {{ $article->titre }}
+                            {{ $article->titre }}
                         </a>
                     </div>
                 @empty
                     <p>Aucun article en cours de rédaction.</p>
                 @endforelse
             </div>
+
             <div class="post_like">
-                <h2>Les articles que j’ai aimés</h2>
+                <h2>les articles que j’ai aimés</h2>
                 @forelse($likedArticles as $article)
                     <div>
                         <a href="{{ route('articles.show', $article) }}">
-                            <i class='bx bx-heart' ></i>
                             {{ $article->titre }}
                         </a>
                     </div>
@@ -48,29 +50,29 @@
             </div>
         </div>
 
-        <div class="profils_similaires" style="margin-top: 2rem;">
-            <h2>Profils similaires</h2>
+        <div class="notifications_suivis" style="margin-top: 2rem;">
+            <h2>Nouveaux articles des personnes que je suis</h2>
 
-            @if($mainRythme && $similarUsers->isNotEmpty())
-                <p>
-                    Utilisateurs qui publient aussi beaucoup d’articles avec le rythme
-                    <strong>{{ $mainRythme->texte }}</strong>.
-                </p>
-
+            @if(isset($notifications) && $notifications->isNotEmpty())
                 <ul>
-                    @foreach($similarUsers as $similar)
+                    @foreach($notifications as $notification)
+                        @php $data = $notification->data; @endphp
                         <li>
-                            <a href="{{ route('users.show', $similar) }}">
-                                {{ $similar->name }}
+                            <strong>{{ $data['author_name'] ?? 'Auteur inconnu' }}</strong>
+                            a publié :
+                            <a href="{{ route('articles.show', $data['article_id']) }}">
+                                {{ $data['titre'] }}
                             </a>
-                            ({{ $similar->mes_articles_count }} article(s) avec ce rythme)
+                            <br>
+                            <small>
+                                Reçu le {{ $notification->created_at->format('d/m/Y H:i') }}
+                            </small>
                         </li>
                     @endforeach
                 </ul>
             @else
-                <p>Aucun profil similaire trouvé pour le moment.</p>
+                <p>Aucun nouvel article des personnes que tu suis.</p>
             @endif
         </div>
-
     </div>
 @endsection
