@@ -141,24 +141,34 @@ class ArticleController extends Controller
             abort(404);
         }
 
+        // Incrémenter à chaque affichage
         $article->increment('nb_vues');
 
         $currentReaction = null;
 
         if (auth()->check()) {
-            $currentReaction = $article->likes
-                ->firstWhere('id', auth()->id())?->pivot->nature;
+            $like = $article->likes
+                ->firstWhere('id', auth()->id());
+
+            if (!is_null($like)) {
+                $currentReaction = (bool) $like->pivot->nature;
+            }
         }
 
         $likesCount = $article->likes()
-            ->wherePivot('nature', 1)
-            ->count(); // [web:307][web:308]
-
-        $dislikesCount = $article->likes()
-            ->wherePivot('nature', -1)
+            ->wherePivot('nature', true)
             ->count();
 
-        return view('articles.show', compact('article', 'currentReaction', 'likesCount', 'dislikesCount'));
+        $dislikesCount = $article->likes()
+            ->wherePivot('nature', false)
+            ->count();
+
+        return view('articles.show', compact(
+            'article',
+            'currentReaction',
+            'likesCount',
+            'dislikesCount'
+        ));
     }
 
     /**
@@ -257,28 +267,31 @@ class ArticleController extends Controller
         $this->authorize('view', $article);
 
         $data = $request->validate([
-            'nature' => ['required', 'in:1,-1'],
+            'nature' => ['required', 'in:0,1'],
         ]);
 
         $user = $request->user();
-        $newNature = (int) $data['nature'];
+        $newNature = (bool) $data['nature']; // true = like, false = dislike
 
+        // Cherche une éventuelle réaction existante
         $existing = $user->likes()
             ->where('article_id', $article->id)
             ->first();
 
         if ($existing) {
-            $currentNature = (int) $existing->pivot->nature;
+            $currentNature = (bool) $existing->pivot->nature;
 
             if ($currentNature === $newNature) {
+                // même bouton recliqué -> on enlève l'avis
                 $user->likes()->detach($article->id);
             } else {
-                // On change de like -> on met à jour nature (de 1 à -1 ou inversement)
+                // autre bouton -> on met à jour nature
                 $user->likes()->updateExistingPivot($article->id, [
                     'nature' => $newNature,
                 ]);
             }
         } else {
+            // première réaction
             $user->likes()->attach($article->id, [
                 'nature' => $newNature,
             ]);
