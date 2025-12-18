@@ -6,40 +6,45 @@
 
 
     {{-- Barre de recherche / filtres --}}
-    <form action="{{ route('articles.index') }}" method="GET" class="article-filters">
-        <input
-                type="text"
-                name="search"
-                placeholder="Rechercher un article..."
-                value="{{ request('search') }}"
-        >
+    <div class="filter-section">
+        <form action="{{ route('articles.index') }}" method="GET" class="article-filters">
+            <div class="flex">
+                <input
+                        type="text"
+                        name="search"
+                        placeholder="Rechercher un article..."
+                        value="{{ request('search') }}"
+                >
 
-        <input
-                type="number"
-                name="rythme"
-                placeholder="Rythme (id)"
-                value="{{ request('rythme') }}"
-        >
+                <input
+                        type="number"
+                        name="rythme"
+                        placeholder="Rythme (id)"
+                        value="{{ request('rythme') }}"
+                >
 
-        <input
-                type="number"
-                name="accessibilite"
-                placeholder="Accessibilité (id)"
-                value="{{ request('accessibilite') }}"
-        >
+                <input
+                        type="number"
+                        name="accessibilite"
+                        placeholder="Accessibilité (id)"
+                        value="{{ request('accessibilite') }}"
+                >
 
-        <input
-                type="number"
-                name="conclusion"
-                placeholder="Conclusion (id)"
-                value="{{ request('conclusion') }}"
-        >
+                <input
+                        type="number"
+                        name="conclusion"
+                        placeholder="Conclusion (id)"
+                        value="{{ request('conclusion') }}"
+                >
 
-        <button type="submit">Filtrer</button>
 
-        {{-- Bouton pour réinitialiser les filtres --}}
-        <a href="{{ route('articles.index') }}">Réinitialiser</a>
-    </form>
+                <button class="filter-button"type="submit">Filtrer</button>
+
+                    {{-- Bouton pour réinitialiser les filtres --}}
+                <a class="button-reset" href="{{ route('articles.index') }}">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
 
     <div class="articles">
         @foreach($articles as $a)
