@@ -4,7 +4,7 @@
 
 <div class="page_profil">
     <h1>Profil de {{ $user->name }}</h1>
-<img src="{{$user->avatar}}" alt="">
+<img class="pfp" src="{{ Vite::asset('resources/images/no-profile-picture.png') }}" alt="Avatar">
     
     
 <ul>
