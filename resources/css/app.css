@@ -28,7 +28,7 @@ main {
 
 header {
     display: flex;
-    margin: 0 auto;
+    justify-content: space-between;
     align-items: center;
     background-color: #822402;
     color: #f4f2e5;
@@ -56,7 +56,7 @@ header nav a:hover {
     margin: 0 1rem;
 }
 
-.logo-container {
+.header-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -101,7 +101,7 @@ header nav a:hover {
     text-decoration: none;
 }
 
-.read-article i {   
+.read-article i {
     color: #f4f2e5;
     text-decoration: none;
 }
@@ -219,6 +219,33 @@ div#img{
     justify-content: center;
 }
 
+b{
+    font-weight:lighter;
+    font-size: 0.7rem;
+    margin : 0;
+}
+
+.like
+{
+    color : white;
+    background-color: #daa520;
+    border: 1px solid #daa520;
+    border-radius: 25px;
+    padding: 5px 10px 5px 10px;
+}
+
+.lien{
+    text-decoration: none;
+}
+
+.lien:hover h3 {
+    background-color: #bc8f1d;
+}
+
+.like:hover, .edit:hover {
+    background-color: #bc8f1d;
+    border: 1px solid #bc8f1d;
+}
 .article_desc a:hover{
     text-decoration: underline;
 }
@@ -229,10 +256,85 @@ div#img{
 }
 
 .article img{
+
     aspect-ratio: 1/1;
     object-fit: contain;
     max-width: 200px;
     border-radius: 25px;
+}
+.article_main{
+    margin-top : 25px;
+    display: flex;
+           justify-content:center;
+       
+}
+audio{
+    width: 75%;
+}
+.info_article{
+    flex-basis: 20%;
+}
+
+#article_txt{
+    width : 50%;
+}
+
+#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+audio {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 25px;
+}
+
+.info_article{
+    justify-content: center;
+    align-items: center;
+    width : 200px;
+}
+
+.info_article p {
+    margin :0;
+        max-width: 200px;
+    padding : 15px;
+}
+.info_article span{
+    padding : 15px;
+}
+
+#article_txt{
+    position : relative;
+}
+
+.edit{
+    position : absolute;
+    top : 5%;
+    right : 0;
+    text-decoration: none;
+     color : white;
+    background-color: #daa520;
+    border: 1px solid #daa520;
+    border-radius: 25px;
+    padding: 5px 10px 5px 10px;
+}
+
+.info_article h3{
+    color : white;
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px;
+text-align: center;
+margin-right: 50%;
+}
+
+.article img, .info_article img{
+      aspect-ratio: 1/1;
+  object-fit: contain;
+  max-width: 200px;
+  border-radius: 25px;
 }
 
 .login-placement {
@@ -288,6 +390,46 @@ input {
     margin-top: 1rem;
     font-weight: 700;
     border: #daa520 2px solid;
+}
+
+select.send-input {
+    width: 100%;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23daa520' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position-x: calc(100% - 10px);
+    background-position-y: 50%;
+    cursor: pointer;
+}
+
+textarea.send-input {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.checkbox-container {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-container label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
 }
 
 .send-form {
@@ -391,4 +533,28 @@ margin-right: 50%;
 
 .button-reset {
     text-decoration: none;
+}
+
+.create-article-placement {
+    display: flex;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5rem;
+}
+
+.form-create-article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: #daa520 4px solid;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 5rem;
+}
+
+.form-create-article label {
+    font-family: 'arumira';
+    font-size: 1.2rem;
 }

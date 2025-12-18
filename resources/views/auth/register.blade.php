@@ -5,6 +5,7 @@
     <div class="login-form">
         <form action="{{route("register")}}" method="post">
             @csrf
+            <h1>Inscription</h1>
             <input class="send-input" type="text" name="name" required placeholder="Name" /><br />
             <input class="send-input" type="email" name="email" required placeholder="Email" /><br />
             <input class="send-input" type="password" name="password" required placeholder="Password" /><br />
