@@ -17,13 +17,13 @@
                             @php $data = $notification->data; @endphp
                             <li>
                                 <strong>{{ $data['author_name'] ?? 'Auteur inconnu' }}</strong>
-                                a publié :
+                                a publié 
                                 <a href="{{ route('articles.show', $data['article_id']) }}">
-                                    {{ $data['titre'] }}
+                                    <i class='bx bx-notepad' ></i>{{ $data['titre'] }}
                                 </a>
                                 <br>
                                 <small>
-                                    Reçu le {{ $notification->created_at->format('d/m/Y H:i') }}
+                                    le {{ $notification->created_at->format('d/m/Y H:i') }} 
                                 </small>
                             </li>
                         @endforeach

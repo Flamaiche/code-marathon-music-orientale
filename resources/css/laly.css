@@ -10,20 +10,32 @@
     
 }
 
+.article_desc #auteur{
+    top: 10%;
+
+    right: 5%;
+    
+}
+small{
+    font-size: 0.7rem;
+    font-weight: 300;
+}
 .trash i{
     margin-right : 5px;
     
 }
 .edit { top :0;
-    right : 5%;}
+    right : 15px;}
 
 .upload{
 position: absolute;
-        top : 2.5%;
+        top : 65px;
     right : 0;
 }
-
-.article_encours a{
+.logo{
+    wigth : 250px;
+}
+.article_encours a, .notifications_suivis ul li a{
     color : white;
     background-color: #daa520;
     border-radius: 25px;
@@ -38,11 +50,11 @@ position: absolute;
 
 .trash{
     position: absolute;
-        top : 6%;
+        top : 25px;
     right : 0;
 }
 
-#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover{
+#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover, .notifications_suivis ul li a:hover{
     background-color: #bc8f1d;
 }
 
@@ -69,6 +81,11 @@ position: absolute;
         margin-top: -75px
 }
 
+.notifications_suivis i{
+    margin-right : 5px;
+    align-self:center;
+}
+
 .post_like h2::before, .post_like h2::after,  .article_encours h2::before, .article_encours h2::after{
     content :' ~~~  ';
     letter-spacing: -2.5px;
@@ -81,4 +98,14 @@ footer{
 
 #info{
     margin : 0;
+}
+
+.notifications_suivis ul{
+    display: flex;
+    flex-direction: column;
+}
+
+.notifications_suivis ul li{
+    list-style-type: none;
+    margin : 5px;
 }
