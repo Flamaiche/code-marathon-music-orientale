@@ -26,7 +26,7 @@
                 @forelse($draftArticles as $article)
                     <div>
                         <a href="{{  route('articles.show', ['article' => $article->id])  }}">
-                            {{ $article->titre }}
+                         <i class='bx bx-edit' ></i>   {{ $article->titre }}
                         </a>
                     </div>
                 @empty
@@ -38,6 +38,7 @@
                 @forelse($likedArticles as $article)
                     <div>
                         <a href="{{ route('articles.show', $article) }}">
+                            <i class='bx bx-heart' ></i>
                             {{ $article->titre }}
                         </a>
                     </div>
