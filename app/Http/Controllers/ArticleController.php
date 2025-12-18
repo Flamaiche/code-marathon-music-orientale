@@ -118,6 +118,13 @@ class ArticleController extends Controller
             'conclusion_id'     => $validated['conclusion_id'],
         ]);
 
+        $author    = auth()->user();
+        $followers = $author->suiveurs;
+
+        foreach ($followers as $follower) {
+            $follower->notify(new NouvelNotification($article));
+        }
+
         return redirect()
             ->route('articles.show', $article)
             ->with('success', 'Article créé avec succès.');
