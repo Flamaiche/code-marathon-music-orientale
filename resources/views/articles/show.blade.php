@@ -40,8 +40,8 @@
                     @csrf
                     <input type="hidden" name="nature" value="1">
                     <button type="submit"
-                            class="btn-like {{ $currentReaction === true ? 'btn-like-active' : '' }}">
-                        👍 {{ $likesCount }}
+                            class="like btn-like {{ $currentReaction === true ? 'btn-like-active' : '' }}">
+                        <i class='bx bx-like'></i> {{ $likesCount }}
                     </button>
                 </form>
 
@@ -50,8 +50,8 @@
                     @csrf
                     <input type="hidden" name="nature" value="0">
                     <button type="submit"
-                            class="btn-dislike {{ $currentReaction === false ? 'btn-dislike-active' : '' }}">
-                        👎 {{ $dislikesCount }}
+                            class="like btn-dislike {{ $currentReaction === false ? 'btn-dislike-active' : '' }}">
+                        <i class='bx bx-dislike'></i> {{ $dislikesCount }}
                     </button>
                 </form>
             @endauth
