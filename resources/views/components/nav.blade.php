@@ -15,7 +15,7 @@
         <a href="{{ route('home') }}">
             {{ Auth::user()->name }}
         </a>
-        <a href="{{route('articles.create')}}">Céer un article</a>
+        <a href="{{route('articles.create')}}">Créer un article</a>
         <a href="{{ route('logout') }}"
            onclick="document.getElementById('logout').submit(); return false;">
             Logout

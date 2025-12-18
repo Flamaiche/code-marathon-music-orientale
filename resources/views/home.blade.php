@@ -5,12 +5,39 @@
 
         <h1>Ma page personnelle</h1>
         <div class="info_perso">
-            <p>Nom : {{ $user->name }}</p>
-            <p>Email : {{ $user->email }}</p>
-        </div>
+            <p>Nom : {{ $user->name }} <br>
+            Email : {{ $user->email }}</p>
 
-        <h2>Mes suivis</h2>
+
+            <div class="notifications_suivis" >
+                <h2>Nouveaux articles des personnes que je suis</h2>
+                @if(isset($notifications) && $notifications->isNotEmpty())
+                    <ul>
+                        @foreach($notifications as $notification)
+                            @php $data = $notification->data; @endphp
+                            <li>
+                                <strong>{{ $data['author_name'] ?? 'Auteur inconnu' }}</strong>
+                                a publié 
+                                <a href="{{ route('articles.show', $data['article_id']) }}">
+                                    <i class='bx bx-notepad' ></i>{{ $data['titre'] }}
+                                </a>
+                                <br>
+                                <small>
+                                    le {{ $notification->created_at->format('d/m/Y H:i') }} 
+                                </small>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p>Aucun nouvel article des personnes que tu suis.</p>
+                @endif
+            </div>
+        </div>
+    </div>
+
+        <h2 id='title'>Mes suivis</h2>
         <div class="followed">
+
             @forelse($followings as $u)
                 <div>
                     <a href="{{ route('users.show', $u) }}">
@@ -24,11 +51,12 @@
 
         <div class="article_perso">
             <div class="article_encours">
+
                 <h2>Mes articles en cours de rédaction</h2>
                 @forelse($draftArticles as $article)
                     <div>
                         <a href="{{  route('articles.show', ['article' => $article->id])  }}">
-                            {{ $article->titre }}
+                         <i class='bx bx-edit' ></i>   {{ $article->titre }}
                         </a>
                     </div>
                 @empty
@@ -41,6 +69,7 @@
                 @forelse($likedArticles as $article)
                     <div>
                         <a href="{{ route('articles.show', $article) }}">
+                            <i class='bx bx-heart' ></i>
                             {{ $article->titre }}
                         </a>
                     </div>
@@ -48,31 +77,6 @@
                     <p>Tu n’as pas encore liké d’articles.</p>
                 @endforelse
             </div>
-        </div>
-
-        <div class="notifications_suivis" style="margin-top: 2rem;">
-            <h2>Nouveaux articles des personnes que je suis</h2>
-
-            @if(isset($notifications) && $notifications->isNotEmpty())
-                <ul>
-                    @foreach($notifications as $notification)
-                        @php $data = $notification->data; @endphp
-                        <li>
-                            <strong>{{ $data['author_name'] ?? 'Auteur inconnu' }}</strong>
-                            a publié :
-                            <a href="{{ route('articles.show', $data['article_id']) }}">
-                                {{ $data['titre'] }}
-                            </a>
-                            <br>
-                            <small>
-                                Reçu le {{ $notification->created_at->format('d/m/Y H:i') }}
-                            </small>
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                <p>Aucun nouvel article des personnes que tu suis.</p>
-            @endif
         </div>
     </div>
 @endsection
