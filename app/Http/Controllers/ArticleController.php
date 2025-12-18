@@ -122,8 +122,10 @@ class ArticleController extends Controller
         $author    = auth()->user();
         $followers = $author->suiveurs;
 
-        foreach ($followers as $follower) {
-            $follower->notify(new NouvelNotification($article));
+        if ($article->en_ligne) {
+            foreach ($followers as $follower) {
+                $follower->notify(new NouvelNotification($article));
+            }
         }
 
         return redirect()
@@ -215,13 +217,14 @@ class ArticleController extends Controller
         $audioPath = $article->media;
 
         if ($request->hasFile('media')) {
-            // Supprimer l'ancien fichier si besoin
             if ($article->media) {
                 Storage::disk('public')->delete($article->media);
             }
 
             $audioPath = $request->file('media')->store('audios', 'public');
         }
+
+        $ancienEnLigne = $article->en_ligne;
 
         $article->update([
             'titre'             => $validated['titre'],
@@ -234,6 +237,16 @@ class ArticleController extends Controller
             'accessibilite_id'  => $validated['accessibilite_id'],
             'conclusion_id'     => $validated['conclusion_id'],
         ]);
+
+        if (!$ancienEnLigne && $article->en_ligne) {
+
+            $auteur = $article->auteur;
+            $followers = $auteur->followers;
+
+            foreach ($followers as $follower) {
+                $follower->notify(new NouvelNotification($article, $auteur));
+            }
+        }
 
         return redirect()
             ->route('articles.show', $article)

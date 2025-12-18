@@ -109,7 +109,7 @@
 
 
             <p>
-                {!! $article->texte !!}
+                {!! $article->texte_html !!}
             </p>
 
             <div class="conclusion">
