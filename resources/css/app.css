@@ -328,8 +328,8 @@ audio {
 
 .page_profil h1::after,
 .page_profil h1::before,
-#article_txt h1::before,
-#article_txt h1::after,
+#articlte_title::before,
+#articlte_title::after,
 .article_desc h2::before,
 .article_desc h2::after,
 .avis h2::after,

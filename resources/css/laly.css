@@ -51,3 +51,8 @@ position: absolute;
     font-size: 1.2rem;
     
 }
+
+
+#article_txt p{
+    line-height: 23px;
+}
