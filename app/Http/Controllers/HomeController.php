@@ -18,4 +18,9 @@ class HomeController extends Controller
 
         return view('welcome', compact('articles'));
     }
+
+    public function contributors()
+    {
+        return view('contributors');
+    }
 }
