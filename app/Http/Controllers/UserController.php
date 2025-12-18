@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use App\Notifications\NouvelNotification;
+
 
 class UserController extends Controller
 {
@@ -91,11 +93,14 @@ class UserController extends Controller
 
         $followings = $user->suivis;
 
+        $notifications = $user->notifications()->orderByDesc('created_at')->get();
+
         return view('home', compact(
             'user',
             'draftArticles',
             'likedArticles',
             'followings',
+            'notifications',
         ));
     }
 

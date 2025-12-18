@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Conclusion;
 use App\Models\Rythme;
 use App\Models\User;
+use App\Notifications\NouvelNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 

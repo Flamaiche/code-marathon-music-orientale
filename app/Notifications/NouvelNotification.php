@@ -12,14 +12,17 @@ class NouvelNotification extends Notification
 {
     use Queueable;
 
+    public Article $article;
+
+    public function __construct(Article $article)
+    {
+        $this->article = $article;
+    }
+
 
     /**
      * Create a new notification instance.
      */
-    public function __construct()
-    {
-        //
-    }
 
     /**
      * Get the notification's delivery channels.
