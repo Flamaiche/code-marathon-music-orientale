@@ -1,4 +1,4 @@
-#button_submit, #edit_avis, .trash, .upload{
+#button_submit, #edit_avis, .trash, .upload, #back , #submit, #delete{
 
     color : white;
     background-color: #daa520;
@@ -7,8 +7,27 @@
     padding : 5px 10px 5px 10px;
     text-decoration: none;
     margin : 15px;
+
     
 }
+
+#back{
+    position :absolute;
+    top : 200px;
+    font-size: 1.5rem;
+
+    
+}
+
+
+#delete{
+    position :absolute;
+    top : 250px;
+    left : 12.5%;
+
+    
+}
+
 
 .article_desc #auteur{
     top: 10%;
@@ -43,9 +62,7 @@ position: absolute;
         top : 65px;
     right : 0;
 }
-.logo{
-    wigth : 250px;
-}
+
 .article_encours a, .notifications_suivis ul li a{
     color : white;
     background-color: #daa520;
@@ -119,4 +136,12 @@ footer{
 .notifications_suivis ul li{
     list-style-type: none;
     margin : 5px;
+}
+
+.form_edit{
+    text-align: center;
+}
+
+.form_edit .send-input{
+    width : 50%;    
 }
