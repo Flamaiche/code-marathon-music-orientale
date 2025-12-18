@@ -244,7 +244,7 @@ audio{
     width : 50%;
 }
 
-#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after, .avis h2::after, .avis h2::before{
+#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after, .avis h2::after, .avis h2::before, .page_perso h2::after, .page_perso h2::before , .page_perso h1::after, .page_perso h1::before{
     content :' ~~~  ';
     letter-spacing: -2.5px;
     color :#daa520 ;
@@ -332,4 +332,49 @@ margin-right: 50%;
   object-fit: contain;
   max-width: 200px;
   border-radius: 25px;
+}
+
+.article_perso{
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+}
+
+.post_like div{
+    margin : 25px;
+}
+.post_like div a{
+        color : white;
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px;
+text-decoration: none;
+}
+.followed {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+}
+.followed div{
+    margin : 15px;
+}
+
+.followed div a{
+color : white;
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px 10px 5px 10px;
+text-decoration: none;
+text-align: center;
+align-items: center;
+justify-content: center;
+}
+
+.followed div a i{
+    margin-right : 5px;
+}
+
+.post_like div a:hover, .followed div a:hover{
+        background-color: #bc8f1d;
 }
