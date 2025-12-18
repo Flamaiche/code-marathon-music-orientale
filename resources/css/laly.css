@@ -73,6 +73,8 @@ position: absolute;
 
 }
 
+
+
 .article_encours div{
         margin: 15px;
 }
@@ -153,4 +155,11 @@ footer{
 
 .article{
     padding: 25px;
+}
+
+@media screen and (max-width: 1024px) {
+.article_main{
+    display : block;
+    margin : 0 auto;
+}
 }
