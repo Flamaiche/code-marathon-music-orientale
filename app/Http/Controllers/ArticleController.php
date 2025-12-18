@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Conclusion;
 use App\Models\Rythme;
 use App\Models\User;
+use App\Notifications\NouvelNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -117,6 +118,13 @@ class ArticleController extends Controller
             'accessibilite_id'  => $validated['accessibilite_id'],
             'conclusion_id'     => $validated['conclusion_id'],
         ]);
+
+        $author    = auth()->user();
+        $followers = $author->suiveurs;
+
+        foreach ($followers as $follower) {
+            $follower->notify(new NouvelNotification($article));
+        }
 
         return redirect()
             ->route('articles.show', $article)

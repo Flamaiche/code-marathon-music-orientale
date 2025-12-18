@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use App\Notifications\NouvelNotification;
+
 
 class UserController extends Controller
 {
@@ -91,6 +93,8 @@ class UserController extends Controller
 
         $followings = $user->suivis;
 
+        $notifications = $user->notifications()->orderByDesc('created_at')->get();
+
         if ($user->mesArticles->isEmpty()) {
             $similarUsers = collect();
             $mainRythme = null;
@@ -124,6 +128,8 @@ class UserController extends Controller
             'followings',
             'similarUsers',
             'mainRythme',
+            'notifications',
         ));
     }
+
 }
