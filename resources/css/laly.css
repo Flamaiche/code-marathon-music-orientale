@@ -45,3 +45,9 @@ position: absolute;
 #button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover{
     background-color: #bc8f1d;
 }
+
+.container a{
+    font-family: 'Arumira';
+    font-size: 1.2rem;
+    
+}
