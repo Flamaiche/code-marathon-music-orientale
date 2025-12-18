@@ -9,7 +9,7 @@
             Email : {{ $user->email }}</p>
 
 
-            <div class="notifications_suivis" style="margin-top: 2rem;">
+            <div class="notifications_suivis" >
                 <h2>Nouveaux articles des personnes que je suis</h2>
                 @if(isset($notifications) && $notifications->isNotEmpty())
                     <ul>

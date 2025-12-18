@@ -64,3 +64,21 @@ position: absolute;
 #article_txt p{
     line-height: 23px;
 }
+
+.notifications_suivis{
+        margin-top: -75px
+}
+
+.post_like h2::before, .post_like h2::after,  .article_encours h2::before, .article_encours h2::after{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+footer{
+    justify-content: space-around;
+}
+
+#info{
+    margin : 0;
+}
