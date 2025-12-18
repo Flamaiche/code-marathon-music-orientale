@@ -1,3 +1,4 @@
+
 <nav class="container">
     <a href="{{ route('accueil') }}">Accueil</a>
     <a href="{{ route('articles.index') }}">Articles</a>
@@ -10,11 +11,11 @@
             </p>
         @endcan
 
+
         <a href="{{ route('home') }}">
             {{ Auth::user()->name }}
         </a>
-        <a href="{{ route('articles.create') }}">Créer un article</a>
-
+        <a href="{{route('articles.create')}}">Créer un article</a>
         <a href="{{ route('logout') }}"
            onclick="document.getElementById('logout').submit(); return false;">
             Déconnexion
