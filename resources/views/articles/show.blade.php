@@ -79,11 +79,21 @@
 
             {{-- Audio lié à l’article (optionnel) --}}
             @if($article->media)
+                @php
+                    $src = $article->media;
+
+                    // Si c'est un chemin "storage" (pas une URL absolue)
+                    if (! Str::startsWith($article->media, ['http://', 'https://', '//'])) {
+                        $src = asset('storage/' . ltrim($article->media, '/'));
+                    }
+                @endphp
+
                 <audio controls>
-                    <source src="{{$article->media }}" type="audio/mpeg">
+                    <source src="{{ $src }}" type="audio/mpeg">
                     Votre navigateur ne supporte pas la balise audio.
                 </audio>
             @endif
+
 
             <p>
                 {!! $article->texte !!}
