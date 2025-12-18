@@ -59,11 +59,20 @@
             {{-- Bouton edit pour l’auteur --}}
             @auth
                 @if(Auth::id() === $article->user_id)
-                @can('update', $article)
-                    <a class="edit" href="{{ route('articles.edit', ['article' => $article->id]) }}">
-                        <i class='bx bx-edit-alt'></i> edit
-                    </a>
+                    @can('update', $article)
+                        <a class="edit" href="{{ route('articles.edit', ['article' => $article->id]) }}">
+                            <i class='bx bx-edit-alt'></i> edit
+                        </a>
                     @endcan
+                        @can('delete', $article)
+                            <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="delete" onclick="return confirm('Supprimer cet article ?')">
+                                    delete
+                                </button>
+                            </form>
+                        @endcan
                 @endif
 
                 @can('publish', $article)
