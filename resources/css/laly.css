@@ -23,12 +23,25 @@ position: absolute;
     right : 0;
 }
 
+.article_encours a{
+    color : white;
+    background-color: #daa520;
+    border-radius: 25px;
+        padding: 5px 10px 5px 10px;
+    text-decoration: none;
+
+}
+
+.post_like div a {
+        padding: 5px 10px 5px 10px;
+}
+
 .trash{
     position: absolute;
         top : 6%;
     right : 0;
 }
 
-#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover{
+#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover{
     background-color: #bc8f1d;
 }
