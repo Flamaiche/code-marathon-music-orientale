@@ -30,7 +30,7 @@
 
 
 .article_desc #auteur{
-    top: 10%;
+    top: 0%;
 
     right: 5%;
     
@@ -144,4 +144,8 @@ footer{
 
 .form_edit .send-input{
     width : 50%;    
+}
+
+.article{
+    padding: 25px;
 }
