@@ -3,8 +3,6 @@
 
 @section('title', 'Articles')
 
-@endsection
-
 @section('contenu')
 
 
