@@ -4,7 +4,7 @@
 
     <div class="article_main">
         <div class="info_article">
-            <img src="{{ $article->image }}" alt="">
+            <img src="{{ asset($article->image) }}" alt="">
 
             {{-- Lien vers la page de l’utilisateur --}}
             <a class="lien" href="{{ route('users.show', ['user' => $article->editeur->id]) }}">

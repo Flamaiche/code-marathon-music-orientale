@@ -50,7 +50,7 @@
         @foreach($articles as $a)
             <div class="article">
                 <div id="img">
-                    <img src="{{ $a->image }}" alt="">
+                    <img src="{{ asset($a->image) }}" alt="">
                 </div>
                 <div class="article_desc">
                     <h2>{{ $a->titre }}</h2>
