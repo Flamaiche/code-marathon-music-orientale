@@ -52,6 +52,14 @@ position: absolute;
     
 }
 
+.info_perso{
+    display : flex;
+}
+
+.info_perso p{
+    flex-basis: 50%;
+}
+
 
 #article_txt p{
     line-height: 23px;

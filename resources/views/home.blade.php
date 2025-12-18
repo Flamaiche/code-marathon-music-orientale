@@ -5,9 +5,33 @@
 
         <h1>Ma page personnelle</h1>
         <div class="info_perso">
-            <p>Nom : {{ $user->name }}</p>
-            <p>Email : {{ $user->email }}</p>
-        </div>
+            <p>Nom : {{ $user->name }}
+</br>Email : {{ $user->email }}</p>
+        
+        <div>
+                @if(isset($notifications) && $notifications->isNotEmpty())
+            <ul>
+                @foreach($notifications as $notification)
+                    @php $data = $notification->data; @endphp
+                    <li>
+                        <strong>{{ $data['author_name'] ?? 'Auteur inconnu' }}</strong>
+                        a publié :
+                        <a href="{{ route('articles.show', $data['article_id']) }}">
+                            {{ $data['titre'] }}
+                        </a>
+                        <br>
+                        <small>
+                            Reçu le {{ $notification->created_at->format('d/m/Y H:i') }}
+                        </small>
+                    </li>
+                @endforeach
+            </ul>
+        @else
+            <p>Aucun nouvel article des personnes que tu suis.</p>
+        @endif
+    </div>
+    </div>
+
         <h2>Mes suivis</h2>
         <div class="followed">
 
