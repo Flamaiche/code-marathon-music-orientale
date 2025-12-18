@@ -224,8 +224,6 @@ class ArticleController extends Controller
             $audioPath = $request->file('media')->store('audios', 'public');
         }
 
-        $ancienEnLigne = $article->en_ligne;
-
         $article->update([
             'titre'             => $validated['titre'],
             'resume'            => $validated['resume'],
@@ -237,16 +235,6 @@ class ArticleController extends Controller
             'accessibilite_id'  => $validated['accessibilite_id'],
             'conclusion_id'     => $validated['conclusion_id'],
         ]);
-
-        if (!$ancienEnLigne && $article->en_ligne) {
-
-            $auteur = $article->auteur;
-            $followers = $auteur->followers;
-
-            foreach ($followers as $follower) {
-                $follower->notify(new NouvelNotification($article, $auteur));
-            }
-        }
 
         return redirect()
             ->route('articles.show', $article)
@@ -276,11 +264,23 @@ class ArticleController extends Controller
     {
         $this->authorize('publish', $article);
 
+        $ancienEnLigne = (bool) $article->en_ligne;
+
         $article->update([
-            'en_ligne'  => true,
+            'en_ligne' => true,
         ]);
 
-        return back()->with('sucess', 'Article activé');
+        if (!$ancienEnLigne && $article->en_ligne) {
+
+            $author    = $article->editeur ?? $article->user;
+            $followers = $author->suiveurs;
+
+            foreach ($followers as $follower) {
+                $follower->notify(new NouvelNotification($article));
+            }
+        }
+
+        return back()->with('success', 'Article activé');
     }
 
     public function react(Request $request, Article $article)

@@ -49,6 +49,20 @@
             @endforelse
         </div>
 
+        <h2 id='title'>Utilisateur qui vous ressemblent</h2>
+        <div class="followed">
+
+            @forelse($similarUsers as $u)
+                <div>
+                    <a href="{{ route('users.show', $u) }}">
+                        <i class='bx bxs-user-circle'></i>{{ $u->name }}
+                    </a>
+                </div>
+            @empty
+                <p>Tu ne suis encore personne.</p>
+            @endforelse
+        </div>
+
         <div class="article_perso">
             <div class="article_encours">
 
@@ -68,7 +82,7 @@
                 <h2>les articles que j’ai aimés</h2>
                 @forelse($likedArticles as $article)
                     <div>
-                        <a href="{{ route('articles.show', $article) }}">
+                        <a href="{{ route('articles.show', ['article' => $article->id]) }}">
                             <i class='bx bx-heart' ></i>
                             {{ $article->titre }}
                         </a>
