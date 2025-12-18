@@ -11,7 +11,7 @@
 <body>
 <header>
     <div class="logo-container">
-    <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
+            <a href="{{ route('accueil') }}"><img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo"></a>
     </div>
     <nav class="container">
         <a href="{{ route('accueil') }}">Accueil</a>
@@ -39,7 +39,9 @@
 </main>
 
 <footer>
-<p>Logo</p>
+<div class="logo-container">
+        <a href="{{ route('accueil') }}"><img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo"></a>
+</div>
 <div id="infos">
 <a href="">Mention Légale</a>
 <a href="">Rédacteurs</a>

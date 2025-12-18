@@ -2,6 +2,7 @@ html {
     position: relative;
     min-height: 100%;
 }
+
 @font-face {
     font-family: 'Arumira';
     src: url('../fonts/arumira/Arumira-Medium.otf') format('truetype');
@@ -32,7 +33,7 @@ header {
     background-color: #822402;
     color: #f4f2e5;
     font-family: 'Arumira-Medium', sans-serif;
-    height: 4rem;
+    height: 5rem;
 }
 
 header nav {
@@ -59,11 +60,11 @@ header nav a:hover {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 1rem 0;
+    padding: 2rem 0;
 }
 
 .logo-container img {
-    max-height: 16rem;
+    max-height: 5rem;
 }
 
 .container, main{
@@ -306,4 +307,88 @@ input {
 }
 .no-account {
     font-size: 0.7rem;
+}
+
+.article_main{
+    margin-top : 25px;
+    display: flex;
+    justify-content:center;
+}
+
+audio{
+    width: 75%;
+}
+.info_article{
+    flex-basis: 20%;
+}
+
+#article_txt{
+    width : 50%;
+}
+
+#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+audio {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 25px;
+}
+
+.info_article{
+    justify-content: center;
+    align-items: center;
+}
+
+.info_article h3{
+background-color: #daa520;
+border-radius: 25px;
+padding : 5px;
+text-align: center;
+margin-right: 50%;
+}
+
+.article img, .info_article img{
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  max-width: 200px;
+  border-radius: 25px;
+}
+
+.filter-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.5rem -2rem;
+    padding: 1.5rem 1rem;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 150px;
+}
+
+.filter-section input {
+    padding: 1rem 1rem;
+    border: #daa520 2px solid;
+    border-radius: 35px;
+    background-color: #f4f2e5;
+}
+
+.filter-button {
+    color: #f4f2e5;
+    padding: 1rem 1rem;
+    border-radius: 35px;
+    background-color: #daa520;
+}
+
+.button-reset {
+    text-decoration: none;
+    color: #822402;
+    padding: 1rem 1rem;
+    border-radius: 35px;
+    border: #822402 2px solid;
+}
+
+.button-reset {
+    text-decoration: none;
 }

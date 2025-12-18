@@ -21,8 +21,10 @@ class User extends Authenticatable
     }
 
     public function likes() {
-        return $this->belongsToMany(Article::class, 'likes');
+        return $this->belongsToMany(Article::class, 'likes')
+            ->withPivot('nature');
     }
+
 
     public function suivis() {
         return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
