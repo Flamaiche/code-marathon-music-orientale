@@ -16,7 +16,6 @@ h1, h2{
 }
 
 body {
-    /* Margin bottom by footer height */
     background-color: #f4f2e5;
     font-family: 'Montserrat', sans-serif;
 }
@@ -36,14 +35,14 @@ header {
     background-color: #822402;
     color: #f4f2e5;
     font-family: 'Arumira-Medium', sans-serif;
-    height: 4rem; /* conservé de la v1, si tu veux 5rem, change ici */
+    height: 4rem;
 }
 
 .header-container {
     display: flex;
     justify-content: center;
     align-items: center;        
-    padding: 1rem 0; /* compromis entre 1rem et 2rem */
+    padding: 1rem 0;
 }
 
 header nav {
@@ -68,7 +67,7 @@ header nav a:hover {
     justify-content: space-between;
     align-items: center;
     width : 100%;
-    padding: 1rem 0; /* compromis entre 1rem et 2rem */
+    padding: 1rem 0;
 }
 
 .header-container img {
@@ -97,6 +96,7 @@ main{
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+    overflow: visible;
     margin-top: 2rem;
 }
 
@@ -241,7 +241,7 @@ div#img{
 
 #article_details{
     font-size: 0.7rem;
-    width: 250px; /* ou 200px max si tu préfères la v1 */
+    width: 250px;
 }
 
 /* Typo dans les petits éléments */
