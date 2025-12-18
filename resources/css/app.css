@@ -244,7 +244,7 @@ audio{
     width : 50%;
 }
 
-#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after, .avis h2::after, .avis h2::before, .page_perso h2::after, .page_perso h2::before , .page_perso h1::after, .page_perso h1::before{
+.page_profil h1::after, .page_profil h1::before,#article_txt h1::before, #article_txt h1::after, .article_desc h2::before, .article_desc h2::after, .avis h2::after, .avis h2::before, .page_perso h2::after, .page_perso h2::before , .page_perso h1::after, .page_perso h1::before{
     content :' ~~~  ';
     letter-spacing: -2.5px;
     color :#daa520 ;
@@ -340,6 +340,8 @@ margin-right: 50%;
     align-items: flex-start;
 }
 
+/* PAGE PERSO */
+
 .post_like div{
     margin : 25px;
 }
@@ -375,6 +377,45 @@ justify-content: center;
     margin-right : 5px;
 }
 
-.post_like div a:hover, .followed div a:hover{
+.post_like div a:hover, .followed div a:hover, .page_profil button:hover{
         background-color: #bc8f1d;
+}
+
+
+/* PAGE COMPTE AUTRE */
+
+.page_profil {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.page_profil button{
+    position : absolute;
+    top : 5%;
+    left :45%;
+    color : white;
+background-color: #daa520;
+border : 1px solid #daa520;
+border-radius: 25px;
+padding : 5px 10px 5px 10px;
+}
+
+.page_profil ul{
+        position : absolute;
+    top : 65%;
+    left : 45%;
+    color : white;
+    border : 1px solid #daa520;
+border-radius: 25px;
+font-size: 1rem;
+font-weight: normal;
+padding : 5px 10px 5px 10px;
+background-color: #daa520;
+}
+
+.page_profil li{
+    list-style-type:  none;
+    margin : 5px;
 }
