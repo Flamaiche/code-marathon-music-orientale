@@ -14,17 +14,18 @@
     margin-right : 5px;
     
 }
-.edit { top :0;}
+.edit { top :0;
+    right : 5%;}
 
 .upload{
 position: absolute;
-        top : 4%;
+        top : 2.5%;
     right : 0;
 }
 
 .trash{
     position: absolute;
-        top : 8%;
+        top : 6%;
     right : 0;
 }
 
