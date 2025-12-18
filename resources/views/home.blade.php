@@ -1,42 +1,53 @@
 @extends("layout.app")
 
 @section('contenu')
-    <h1>Ma page personnelle</h1>
+    <div class="page_perso">
 
-    <p>Nom : {{ $user->name }}</p>
-    <p>Email : {{ $user->email }}</p>
-
-    <h2>Mes suivis</h2>
-    @forelse($followings as $u)
-        <div>
-            <a href="{{ route('users.show', $u) }}">
-                {{ $u->name }}
-            </a>
+        <h1>Ma page personnelle</h1>
+        <div class="info_perso">
+            <p>Nom : {{ $user->name }}</p>
+            <p>Email : {{ $user->email }}</p>
         </div>
-    @empty
-        <p>Tu ne suis encore personne.</p>
-    @endforelse
+        <h2>Mes suivis</h2>
+        <div class="followed">
 
-    <h2>Mes articles en cours de rédaction</h2>
-    @forelse($draftArticles as $article)
-        <div>
-            <a href="{{ route('articles.show', $article) }}">
-                {{ $article->titre }}
-            </a>
+            @forelse($followings as $u)
+                <div>
+                    <a href="{{ route('users.show', $u) }}">
+                        <i class='bx bxs-user-circle'></i>{{ $u->name }}
+                    </a>
+                </div>
+            @empty
+                <p>Tu ne suis encore personne.</p>
+            @endforelse
         </div>
-    @empty
-        <p>Aucun article en cours de rédaction.</p>
-    @endforelse
+        <div class="article_perso">
+            <div class="article_encours">
 
-    <h2>Articles que j’ai aimés</h2>
-    @forelse($likedArticles as $article)
-        <div>
-            <a href="{{ route('articles.show', $article) }}">
-                {{ $article->titre }}
-            </a>
+                <h2>Mes articles en cours de rédaction</h2>
+                @forelse($draftArticles as $article)
+                    <div>
+                        <a href="{{  route('articles.show', ['article' => $article->id])  }}">
+                            {{ $article->titre }}
+                        </a>
+                    </div>
+                @empty
+                    <p>Aucun article en cours de rédaction.</p>
+                @endforelse
+            </div>
+            <div class="post_like">
+                <h2>les articles que j’ai aimés</h2>
+                @forelse($likedArticles as $article)
+                    <div>
+                        <a href="{{ route('articles.show', $article) }}">
+
+                            {{ $article->titre }}
+                        </a>
+                    </div>
+                @empty
+                    <p>Tu n’as pas encore liké d’articles.</p>
+                @endforelse
+            </div>
         </div>
-    @empty
-        <p>Tu n’as pas encore liké d’articles.</p>
-    @endforelse
-
+    </div>
 @endsection

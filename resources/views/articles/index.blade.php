@@ -3,13 +3,7 @@
 
 @section('contenu')
 
-    @auth
-        @can('create', Article::class)
-            <p>
-                <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
-            </p>
-        @endcan
-    @endauth
+
 
     {{-- Barre de recherche / filtres --}}
     <div class="filter-section">
@@ -74,9 +68,7 @@
                 </div>
             </div>
 
-            @can('update', $a)
-                <a href="{{ route('articles.edit', $a) }}">Modifier</a>
-
+           
                 @can('publish', $a)
                     @if(!$a->en_ligne)
                         <form action="{{ route('articles.activate', $a) }}" method="POST" style="display:inline">
@@ -85,7 +77,7 @@
                             <button type="submit">Activer</button>
                         </form>
                     @endif
-                @endcan
+                
             @endcan
         @endforeach
     </div>

@@ -59,19 +59,41 @@
             {{-- Bouton edit pour l’auteur --}}
             @auth
                 @if(Auth::id() === $article->user_id)
+                @can('update', $article)
                     <a class="edit" href="{{ route('articles.edit', ['article' => $article->id]) }}">
                         <i class='bx bx-edit-alt'></i> edit
                     </a>
+                    @endcan
                 @endif
+
+                @can('publish', $article)
+            @if(! $article->en_ligne)
+                <form action="{{ route('articles.activate', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="upload"><i class='bx bx-upload'></i> Upload </button>
+                </form>
+            @endif
+        @endcan
             @endauth
 
             {{-- Audio lié à l’article (optionnel) --}}
             @if($article->media)
+                @php
+                    $src = $article->media;
+
+                    // Si c'est un chemin "storage" (pas une URL absolue)
+                    if (! Str::startsWith($article->media, ['http://', 'https://', '//'])) {
+                        $src = asset('storage/' . ltrim($article->media, '/'));
+                    }
+                @endphp
+
                 <audio controls>
-                    <source src="{{$article->media }}" type="audio/mpeg">
+                    <source src="{{ $src }}" type="audio/mpeg">
                     Votre navigateur ne supporte pas la balise audio.
                 </audio>
             @endif
+
 
             <p>
                 {!! $article->texte !!}
@@ -83,23 +105,10 @@
                     {{ $article->conclusion->texte }}
                 </p>
             </div>
-        </div>
-    </div>
 
-    {{-- Boutons admin (update/publish) --}}
-    @can('update', $article)
-        <a href="{{ route('articles.edit', $article) }}">Modifier</a>
+            
 
-        @can('publish', $article)
-            @if(! $article->en_ligne)
-                <form action="{{ route('articles.activate', $article) }}" method="POST" style="display:inline">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit">Activer</button>
-                </form>
-            @endif
-        @endcan
-    @endcan
+    
 
     {{-- Liste des avis --}}
     <div class="avis">
@@ -124,9 +133,10 @@
                             name="contenu"
                             rows="3"
                             placeholder="Votre avis..."
+                            class="input"
                     >{{ old('contenu') }}</textarea>
 
-                    <button type="submit">Envoyer</button>
+                    <button id="button_submit" type="submit">Envoyer</button>
                 </form>
             </div>
         @endauth
@@ -137,7 +147,7 @@
                     <strong>{{ $avis->user->name ?? 'Utilisateur supprimé' }}</strong>
                     <span> – {{ $avis->created_at->format('d/m/Y H:i') }}</span>
                 </p>
-                <p>{{ $avis->contenu }}</p>
+                <p class="comment">{{ $avis->contenu }}</p>
 
                 @can('update', $avis)
                     <a href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
@@ -157,5 +167,11 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
     </div>
+
+        </div>
+        
+    </div>
+    
+    
 
 @endsection
