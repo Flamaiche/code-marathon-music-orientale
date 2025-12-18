@@ -1,28 +1,29 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Profil utilisateur</title>
-</head>
-<body>
-<h1>Profil de {{ $user->name }}</h1>
+@extends("layout.app")
 
-<p>Email : {{ $user->email }}</p>
+@section('contenu')
 
-<p>Nombre d'articles likés : {{ $likedArticles->count() }}</p>
+<div class="page_profil">
+    <h1>Profil de {{ $user->name }}</h1>
+<img class="pfp" src="{{ Vite::asset('resources/images/no-profile-picture.png') }}" alt="Avatar">
+    
+    
+<ul>
+    <li><i class='bx bx-heart' ></i> Nombre d'articles likés : {{ $likedArticles->count() }}</li>
+    <li><i class='bx bxs-user' ></i> Followers : {{ $followersCount }}</li>
+<li>
+<i class='bx bxs-user-check' ></i> Suit : {{ $followingsCount }}
+</li>
+    </ul>
 
-<p>Followers : {{ $followersCount }}</p>
-<p>Suit : {{ $followingsCount }}</p>
-
-@auth
-    @if(auth()->id() !== $user->id)
-        <form action="{{ route('users.follow', $user) }}" method="POST">
-            @csrf
-            <button type="submit">
-                {{ $isFollowing ? 'Ne plus suivre' : 'Suivre' }}
-            </button>
-        </form>
-    @endif
-@endauth
-</body>
-</html>
+    @auth
+        @if(auth()->id() !== $user->id)
+            <form action="{{ route('users.follow', $user) }}" method="POST">
+                @csrf
+                <button type="submit">
+                    {{ $isFollowing ? 'Ne plus suivre' : 'Suivre' }}
+                </button>
+            </form>
+        @endif
+    @endauth
+    </div>
+@endsection
