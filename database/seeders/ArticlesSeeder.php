@@ -76,7 +76,7 @@ Connu depuis les années 1970 dans son pays (l’Algérie), le chanteur Khaled s
 Il y a encore beaucoup d’artistes ayant participé à l’évolution de ce genre musical : aujourd’hui, on y retrouve du rap (par exemple dans Maghreb Gang) et de nombreux artistes populaires dans le monde (comme DJ Snake) participent à mettre en lumière ce dernier. 
 Peu importe votre origine ou votre style musical préféré, vous trouverez forcément une chanson à votre goût !",
             'image' => '/images/oum_kalthoum.jpg',
-            'media' => '',
+            'media' => 'https://malik-dev.com/music/salma-ya-salama.mp3',
             "en_ligne" => 1,
             "nb_vues" => 31,
             "user_id" => 1,
@@ -99,7 +99,7 @@ Vous voulez des musiques entraînantes ? Méfiez-vous ! Ces musiques sont souven
 Se moderniser, c’est bien ; mais il faut savoir le faire sans manquer d’originalité : maintenant, les artistes ont tendance à se répéter, copiant les codes de la pop occidentale tout en y intégrant des clichés traditionnels. Cette méthode entraîne souvent la création de musiques considérées comme “kitsch” ou “datées”. Plutôt que de créer un mélange authentique entre modernité et tradition, ces œuvres semblent souvent “vides” et dénaturent l’héritage musical sans vraiment apporter d’éléments qualitatifs de la pop occidentale : ce système renforce donc généralement les stéréotypes ainsi que les jugements que les artistes eux-mêmes cherchent, en théorie, à dépasser. 
 ",
             'image' => '/images/instruments.jpg',
-            'media' => '',
+            'media' => 'https://malik-dev.com/music/salma-ya-salama.mp3',
             "en_ligne" => 1,
             "nb_vues" => 13,
             "user_id" => 1,
