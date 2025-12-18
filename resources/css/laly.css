@@ -20,6 +20,17 @@ small{
     font-size: 0.7rem;
     font-weight: 300;
 }
+
+header{
+    height :7rem;
+}
+
+header .logo-container img {
+    max-height: 7rem;
+}
+
+
+
 .trash i{
     margin-right : 5px;
     
@@ -86,7 +97,7 @@ position: absolute;
     align-self:center;
 }
 
-.post_like h2::before, .post_like h2::after,  .article_encours h2::before, .article_encours h2::after{
+.post_like h2::before, .post_like h2::after,  .article_encours h2::before, .article_encours h2::after, #title::after, #title::before{
     content :' ~~~  ';
     letter-spacing: -2.5px;
     color :#daa520 ;

@@ -35,7 +35,7 @@
         </div>
     </div>
 
-        <h2>Mes suivis</h2>
+        <h2 id='title'>Mes suivis</h2>
         <div class="followed">
 
             @forelse($followings as $u)
