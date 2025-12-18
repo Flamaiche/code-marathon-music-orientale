@@ -68,8 +68,8 @@
                             <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="delete" onclick="return confirm('Supprimer cet article ?')">
-                                    delete
+                                <button class="trash" type="submit" class="delete" onclick="return confirm('Supprimer cet article ?')">
+                                    <i class='bx bx-trash' ></i>delete
                                 </button>
                             </form>
                         @endcan
