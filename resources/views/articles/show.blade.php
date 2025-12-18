@@ -35,7 +35,6 @@
                     @endif
                 </p>
 
-                {{-- J'aime = nature = 1 (true) --}}
                 <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
                     @csrf
                     <input type="hidden" name="nature" value="1">
@@ -45,7 +44,6 @@
                     </button>
                 </form>
 
-                {{-- Je n'aime pas = nature = 0 (false) --}}
                 <form action="{{ route('articles.react', $article) }}" method="POST" style="display:inline">
                     @csrf
                     <input type="hidden" name="nature" value="0">
@@ -72,8 +70,8 @@
                             <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="delete" onclick="return confirm('Supprimer cet article ?')">
-                                    delete
+                                <button class="trash" type="submit" class="delete" onclick="return confirm('Supprimer cet article ?')">
+                                    <i class='bx bx-trash' ></i>delete
                                 </button>
                             </form>
                         @endcan
@@ -108,6 +106,7 @@
                     Votre navigateur ne supporte pas la balise audio.
                 </audio>
             @endif
+
 
             <p>
                 {!! $article->texte !!}
@@ -159,26 +158,29 @@
                         </p>
                         <p class="comment">{{ $avis->contenu }}</p>
 
-                        @can('update', $avis)
-                            <a href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
-                        @endcan
+                @can('update', $avis)
+                    <a id="edit_avis" href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
+                @endcan
 
-                        @can('delete', $avis)
-                            <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="display:inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" onclick="return confirm('Supprimer cet avis ?')">
-                                    Supprimer
-                                </button>
-                            </form>
-                        @endcan
-                    </div>
-                @empty
-                    <p>Aucun avis pour le moment.</p>
-                @endforelse
+                @can('delete', $avis)
+                    <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="display:inline">
+                        @csrf
+                        @method('DELETE')
+                        <button id="button_submit" type="submit" onclick="return confirm('Supprimer cet avis ?')">
+                            Supprimer
+                        </button>
+                    </form>
+                @endcan
             </div>
+        @empty
+            <p>Aucun avis pour le moment.</p>
+        @endforelse
+    </div>
 
         </div>
+        
     </div>
+    
+    
 
 @endsection
