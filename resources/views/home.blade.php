@@ -10,7 +10,6 @@
         </div>
         <h2>Mes suivis</h2>
         <div class="followed">
-
             @forelse($followings as $u)
                 <div>
                     <a href="{{ route('users.show', $u) }}">
@@ -23,7 +22,6 @@
         </div>
         <div class="article_perso">
             <div class="article_encours">
-
                 <h2>Mes articles en cours de rédaction</h2>
                 @forelse($draftArticles as $article)
                     <div>
@@ -36,11 +34,10 @@
                 @endforelse
             </div>
             <div class="post_like">
-                <h2>les articles que j’ai aimés</h2>
+                <h2>Les articles que j’ai aimés</h2>
                 @forelse($likedArticles as $article)
                     <div>
                         <a href="{{ route('articles.show', $article) }}">
-
                             {{ $article->titre }}
                         </a>
                     </div>
@@ -49,5 +46,30 @@
                 @endforelse
             </div>
         </div>
+
+        <div class="profils_similaires" style="margin-top: 2rem;">
+            <h2>Profils similaires</h2>
+
+            @if($mainRythme && $similarUsers->isNotEmpty())
+                <p>
+                    Utilisateurs qui publient aussi beaucoup d’articles avec le rythme
+                    <strong>{{ $mainRythme->texte }}</strong>.
+                </p>
+
+                <ul>
+                    @foreach($similarUsers as $similar)
+                        <li>
+                            <a href="{{ route('users.show', $similar) }}">
+                                {{ $similar->name }}
+                            </a>
+                            ({{ $similar->mes_articles_count }} article(s) avec ce rythme)
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p>Aucun profil similaire trouvé pour le moment.</p>
+            @endif
+        </div>
+
     </div>
 @endsection

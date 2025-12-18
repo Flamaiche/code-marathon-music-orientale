@@ -91,12 +91,42 @@ class UserController extends Controller
 
         $followings = $user->suivis;
 
+        if ($user->mesArticles->isEmpty()) {
+            // Aucun article, donc pas de rythme dominant ni de profils similaires
+            $similarUsers = collect();
+            $mainRythme = null;
+        } else {
+            // 1. Rythme le plus fréquent dans les articles de l'utilisateur
+            $mainRythmeId = $user->mesArticles
+                ->groupBy('rythme_id')
+                ->sortByDesc(fn ($group) => $group->count())
+                ->keys()
+                ->first();
+
+            $mainRythme = $user->mesArticles
+                ->firstWhere('rythme_id', $mainRythmeId)
+                ?->rythme;
+
+            // 2. Utilisateurs avec des articles ayant ce même rythme
+            $similarUsers = User::where('id', '!=', $user->id)
+                ->whereHas('mesArticles', function ($query) use ($mainRythmeId) {
+                    $query->where('rythme_id', $mainRythmeId);
+                })
+                ->withCount(['mesArticles' => function ($query) use ($mainRythmeId) {
+                    $query->where('rythme_id', $mainRythmeId);
+                }])
+                ->orderByDesc('mes_articles_count')
+                ->take(10)
+                ->get();
+        }
+
         return view('home', compact(
             'user',
             'draftArticles',
             'likedArticles',
             'followings',
+            'similarUsers',
+            'mainRythme',
         ));
     }
-
 }
