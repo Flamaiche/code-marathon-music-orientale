@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Bienvenue sur Mudawana')
+
 @section('contenu')
 
     <style>
