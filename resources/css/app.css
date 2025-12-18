@@ -219,8 +219,8 @@ div#img{
 
 .article_desc #date{
     position: absolute;
-    top : 25%;
-    left: 0%;
+    top : -8%;
+    right: 0%;
 }
 
 .article_desc a{
