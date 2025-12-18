@@ -1,0 +1,14 @@
+#button_submit, #edit_avis{
+
+    color : white;
+    background-color: #daa520;
+    border : 1px solid #daa520;
+    border-radius: 25px;
+    padding : 5px 10px 5px 10px;
+    text-decoration: none;
+    margin : 15px;
+}
+
+#button_submit:hover , #edit_avis:hover{
+    background-color: #bc8f1d;
+}

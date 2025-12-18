@@ -150,14 +150,14 @@
                 <p class="comment">{{ $avis->contenu }}</p>
 
                 @can('update', $avis)
-                    <a href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
+                    <a id ="edit_avis"href="{{ route('articles.avis.edit', [$article, $avis]) }}">Modifier mon avis</a>
                 @endcan
 
                 @can('delete', $avis)
                     <form action="{{ route('articles.avis.destroy', [$article, $avis]) }}" method="POST" style="display:inline">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('Supprimer cet avis ?')">
+                        <button id="button_submit" type="submit" onclick="return confirm('Supprimer cet avis ?')">
                             Supprimer
                         </button>
                     </form>
